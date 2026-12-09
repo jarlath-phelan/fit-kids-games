@@ -52,7 +52,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 
 /* stage */
 #stage{justify-content:flex-start;padding:0}
-#hud{position:absolute;top:calc(8px + env(safe-area-inset-top));left:0;right:0;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:.5vmin;font-size:5.8vmin;padding:0 56px;pointer-events:none}
+#hud{position:absolute;top:calc(8px + env(safe-area-inset-top));left:0;right:0;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:.4vmin;font-size:5.2vmin;padding:0 56px;pointer-events:none}
 #hud .s{filter:grayscale(1) brightness(.6);opacity:.45;transition:.2s}
 #hud .s.lit{filter:none;opacity:1;animation:pop .35s}
 #bar{width:92%;height:7vmin;background:#fff;border-radius:99px;border:4px solid #333;position:relative;margin-top:2vmin}
@@ -117,6 +117,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 .fb{display:none}.cheer .fa,.dance .fa{display:none}.cheer .fb,.dance .fb{display:inline}
 .armL,.armR{transition:transform .15s}.armL{transform-origin:38px 98px}.armR{transform-origin:82px 98px}
 .up .armL,.dance .armL{transform:rotate(83deg)}.up .armR,.dance .armR{transform:rotate(-83deg)}
+
+@keyframes hop{0%,100%{transform:none}40%{transform:translateY(-34px) scale(.95,1.08)}}
+.fan{position:absolute;bottom:calc(var(--floor) - 6px);width:64px;transform-origin:50% 100%}
+.fan svg{display:block;width:100%;overflow:visible}
+.fan.hop{animation:hop .4s ease-out}
+.crown{position:absolute;left:50%;top:-22%;transform:translateX(-50%) rotate(-8deg);font-size:2.2em;line-height:1;z-index:2}
+#menu .top .hero .crown{font-size:9vmin}#medals .hero .crown{font-size:13vmin}
 
 /* menu */
 #menu{background:linear-gradient(#34c36b,#b8f28a)}
@@ -350,7 +357,8 @@ document.addEventListener('dblclick', e => e.preventDefault());
 const scene = $('#scene'), hud = $('#hud'), over = $('#over');
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
 function fx(emoji, x, y) { const f = el('fx', emoji, scene); f.style.left = (x - 30) + 'px'; f.style.top = (y - 30) + 'px'; setTimeout(() => f.remove(), 800); }
-function hudStars(n) { hud.innerHTML = '<span class="s">⭐</span>'.repeat(n); return i => { const s = hud.children[i]; if (s) s.classList.add('lit'); }; }
+function cheerFans() { document.querySelectorAll('.fan').forEach((f, k) => setTimeout(() => { f.classList.remove('hop'); void f.offsetWidth; f.classList.add('hop', 'cheer'); }, k * 90)); }
+function hudStars(n) { hud.innerHTML = '<span class="s">⭐</span>'.repeat(n); return i => { const s = hud.children[i]; if (s) s.classList.add('lit'); cheerFans(); }; }
 function hudBar(icon, end) {
   hud.innerHTML = `<div id="bar"><i></i><b>${icon}</b><u>${end}</u></div>`;
   const fill = hud.querySelector('i'), mark = hud.querySelector('b');
@@ -364,6 +372,8 @@ const isLandscape = () => matchMedia('(orientation:landscape) and (max-height:50
 function gymScene(props = '') {
   scene.innerHTML = '';
   const g = el('gym', `<div class="door"></div><div class="flag">🎈🚩🎈</div><div class="floor"></div>${props}`, scene);
+  // the two friends you didn't pick come along to cheer
+  Object.keys(CHARS).filter(k => k !== Session.me.char).forEach((k, n) => { const f = el('fan', heroSVG(k), g); f.style[n ? 'right' : 'left'] = '3%'; });
   return g;
 }
 
@@ -371,7 +381,7 @@ function gymScene(props = '') {
 const Burpees = {
   icon: '🤸', say: 'Burpees! Shake, shake, shake!', goal: 10,
   setup() {
-    gymScene('<div class="prop" style="left:6%">🏋️</div><div class="prop" style="right:6%">🪣</div>');
+    gymScene();
     this.hero = makeHero(scene);
     this.hero.style.left = 'calc(50% - 60px)'; this.hero.style.bottom = (FLOOR - 40) + 'px';
     this.light = hudStars(this.goal); this.n = 0; this.last = 0; this.t = 0; this.done = false;
@@ -474,6 +484,7 @@ const Rowing = {
   },
   update(dt) {
     this.bobT += dt;
+    if (this.started && Math.random() < dt * .5) fx(['🐟', '🐸', '🐢'][Math.random() * 3 | 0], this.W * (.5 + Math.random() * .4), scene.clientHeight * (.5 + Math.random() * .25));
     if (this.started) {
       this.t += dt; this.v *= Math.exp(-1.0 * dt);
       this.p = Math.min(1, this.p + (this.v + .012) * dt);
@@ -603,17 +614,19 @@ const SnackCatch = {
     this.spawn -= dt;
     if (this.spawn <= 0 && !this.done) {
       this.spawn = .85;
-      const d = el('food', FOODS[Math.random() * FOODS.length | 0], scene);
-      this.items.push({ d, x: 40 + Math.random() * (this.W - 80), y: -70 });
+      const gold = Math.random() < .14;
+      const d = el('food', gold ? '🌟' : FOODS[Math.random() * FOODS.length | 0], scene);
+      this.items.push({ d, gold, x: 40 + Math.random() * (this.W - 80), y: -70 });
     }
     for (const it of this.items) {
       it.y += this.H / 3.4 * dt;
       it.x += (this.x - it.x) * magnet * dt;
       it.d.style.transform = `translate(${it.x - 32}px,${it.y}px)`;
       if (it.y > this.catchY - 40 && it.y < this.catchY + 50 && Math.abs(it.x - this.x) < 56) {
-        it.dead = true; this.n++; this.light(this.n - 1); Sound.star(); fx('😋', it.x, this.catchY); this.hero.cheer(); this.hero.anim('throw');
+        it.dead = true; this.n++; this.light(this.n - 1); Sound.star(); fx(it.gold ? '🎉' : '😋', it.x, this.catchY); this.hero.cheer(); this.hero.anim('throw');
+        if (it.gold) { this.n++; this.light(this.n - 1); Sound.bell(); shake(); }
         if (this.n >= this.goal) this.done = true;
-      } else if (it.y > this.H - FLOOR) { it.dead = true; this.miss++; }
+      } else if (it.y > this.H - FLOOR) { it.dead = true; if (!it.gold) this.miss++; }
       if (it.dead) it.d.remove();
     }
     this.items = this.items.filter(i => !i.dead);
@@ -672,8 +685,9 @@ function menu() {
   runId++; cancelAnimationFrame(raf); Input.handler = null; over.className = '';
   const me = Session.me, res = me.results, id = runId;
   show('menu');
-  $('#mhero').innerHTML = `<div class="in dance">${heroSVG(me.char)}</div>`;
-  $('#total').textContent = '⭐ ' + EVENTS.reduce((n, _, i) => n + (res[i] ? res[i].stars : 0), 0) + '/' + EVENTS.length * 3;
+  const total = EVENTS.reduce((n, _, i) => n + (res[i] ? res[i].stars : 0), 0);
+  $('#mhero').innerHTML = `${total >= EVENTS.length * 3 ? '<div class="crown">👑</div>' : ''}<div class="in dance">${heroSVG(me.char)}</div>`;
+  $('#total').textContent = '⭐ ' + total + '/' + EVENTS.length * 3;
   $('#trophy').style.display = EVENTS.every((_, i) => res[i]) ? '' : 'none';
   const next = EVENTS.findIndex((_, i) => !res[i]);
   $('#grid').innerHTML = EVENTS.map((ev, i) => `<div class="tile ${res[i] ? 'done' : ''} ${i === next ? 'next' : ''}" data-i="${i}">${ev.icon}${res[i] ? `<span class="badge">🥇</span><span class="st">${'⭐'.repeat(res[i].stars)}</span>` : ''}</div>`).join('');
@@ -698,6 +712,17 @@ function medals() {
   }
   Sound.fanfare(); setTimeout(() => Sound.fanfare(), 1100);
   Sound.say('Hooray! You are a champion! When you win, we all win!');
+  // Finale: off the screen and onto your feet. The hero leads five real jumps.
+  const id = runId, champ = $('#champ .in');
+  (async () => {
+    await wait(7000); if (id !== runId) return;
+    Sound.say('Now your turn! Jump with me!'); await wait(2600);
+    for (let n = 1; n <= 5; n++) {
+      if (id !== runId) return;
+      champ.classList.remove('dance', 'burpee'); void champ.offsetWidth; champ.classList.add('burpee', 'cheer', 'up'); Sound.jump(); Sound.say(String(n)); await wait(1100);
+    }
+    if (id !== runId) return; champ.classList.remove('burpee'); champ.classList.add('dance'); Sound.fanfare(); Sound.say('High five!');
+  })();
 }
 
 function pickScreen() {
