@@ -19,7 +19,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 .screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .screen.on{display:flex;animation:scr .25s}
 @keyframes scr{0%{opacity:0;transform:scale(1.05)}100%{opacity:1;transform:none}}
-@keyframes shk{0%,100%{transform:none}25%{transform:translate(5px,-4px)}75%{transform:translate(-5px,3px)}}
+@keyframes shk{0%,100%{transform:none}25%{transform:translate(5px,-4px) scale(1.035)}75%{transform:translate(-5px,3px) scale(1.035)}}
+@keyframes ring{0%,100%{rotate:-14deg}50%{rotate:14deg}}
+@keyframes peek{0%,100%{transform:translateY(30px) scale(.5);opacity:0}30%,70%{transform:none;opacity:1}}
+@keyframes jumpalong{0%,100%{transform:none}25%{transform:scale(1.15,.8)}55%{transform:translateY(-50px) scale(.94,1.1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wave{0%,100%{transform:rotate(-70deg)}50%{transform:rotate(-125deg)}}
+@keyframes hop2{0%,60%,100%{transform:none}30%{transform:translateY(-30px) scale(.95,1.08)}}
+.fx.peek{animation:peek .9s ease-out forwards}
+.hero .in.jumpalong{animation:jumpalong .6s ease-out}
+.burst:before{content:"";position:absolute;left:50%;top:50%;width:200vmax;height:200vmax;margin:-100vmax;background:repeating-conic-gradient(rgba(255,255,255,.16) 0 15deg,transparent 15deg 30deg);animation:spin 40s linear infinite;pointer-events:none}
+.burst>*{position:relative}
 #scene.shk{animation:shk .14s}
 .btn{border:0;border-radius:999px;background:#ffd23f;color:#333;font:inherit;font-size:9vmin;padding:4vmin 12vmin;box-shadow:0 1.6vmin 0 #d99a00,0 2.4vmin 3vmin rgba(0,0,0,.25);cursor:pointer;transition:transform .08s}
 .btn:active,.btn.down{transform:translateY(1.2vmin);box-shadow:0 .4vmin 0 #d99a00}
@@ -37,16 +47,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 #title h1{margin:0;font-size:13vmin;line-height:1;color:#fff;text-align:center;text-shadow:0 .8vmin 0 #1766c2,0 1.4vmin 2vmin rgba(0,0,0,.3);transform:rotate(-4deg)}
 #title h1 span{color:#ffd23f}
 #title .crew{display:flex;align-items:flex-end;justify-content:center;margin:4vmin 0 5vmin}
-#title .crew div{width:28vmin;max-width:150px;animation:bob 1s infinite}
-#title .crew div:nth-child(2){animation-delay:.2s}#title .crew div:nth-child(3){animation-delay:.4s}
+#title .crew div{width:28vmin;max-width:150px;transform-origin:50% 100%}
+#title .crew div:nth-child(1){animation:hop2 1.1s infinite}#title .crew div:nth-child(3){animation:dance .6s infinite}
+#title .crew div:nth-child(2) .armR{animation:wave .5s infinite}
+
 #play{animation:pulse 1s infinite;font-size:13vmin}
-#title small{position:absolute;bottom:calc(8px + env(safe-area-inset-bottom));color:#fff;opacity:.7;font-size:12px;font-family:system-ui,sans-serif}
+#title small{position:absolute;left:0;right:0;text-align:center;bottom:calc(10px + env(safe-area-inset-bottom));color:#fff;font-size:5vmin}
 
 /* pick */
 #pick{background:#ffe9a8}
 #pick .q{font-size:16vmin;animation:pulse 1s infinite}
 #pick .row{display:flex;gap:2vmin;justify-content:center;width:100%;padding:0 2vmin}
-#pick .c{flex:1;max-width:170px;background:#fff;border-radius:6vmin;padding:2vmin 1vmin;box-shadow:0 1.4vmin 0 #e0b84a;animation:bob 1.2s infinite}
+#pick .c{flex:1;max-width:170px;background:#fff;border-radius:6vmin;padding:5vmin 1vmin 3vmin;box-shadow:0 1.4vmin 0 #e0b84a;animation:bob 1.2s infinite;transition:opacity .2s,scale .2s}
+#pick .c.out{opacity:.4;scale:.88}#pick .c.in2{animation:hop .45s ease-out}
 #pick .c:nth-child(2){animation-delay:.25s}#pick .c:nth-child(3){animation-delay:.5s}
 #pick .c:active{transform:scale(.92)}
 
@@ -68,7 +81,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 .hero .in.burpee{animation:burpee .5s ease-out}
 .hero .in.dance{animation:dance .5s infinite}
 .fx{position:absolute;font-size:60px;pointer-events:none;animation:floatup .8s ease-out forwards;z-index:4}
-.num{position:absolute;left:0;right:0;top:9%;text-align:center;font-size:26vmin;color:#fff;text-shadow:0 1.2vmin 0 #ff5a5f,0 2vmin 3vmin rgba(0,0,0,.3);pointer-events:none;z-index:4}
+.num{position:absolute;right:5%;top:15%;text-align:center;font-size:22vmin;color:#fff;text-shadow:0 1.2vmin 0 #ff5a5f,0 2vmin 3vmin rgba(0,0,0,.3);pointer-events:none;z-index:4}
 .num.go{animation:pop .3s}
 
 /* gym scene */
@@ -86,8 +99,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 .sun{position:absolute;top:9%;right:8%;font-size:16vmin;animation:pulse 3s infinite}
 .w{position:absolute;font-size:70px;white-space:nowrap}
 .boat{position:absolute;width:210px}
-.boat svg{display:block;width:100%;overflow:visible}
-.boat .hero{left:52px;bottom:14px;width:96px}
+.boat svg{display:block;width:100%;overflow:visible;position:relative;z-index:1}
+.boat .hero{left:52px;bottom:22px;width:96px}
 .oar{transform-origin:105px 78px;transition:transform .18s}
 
 /* wall balls, rope, snacks */
@@ -97,7 +110,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 .eyes{transform-box:fill-box;transform-origin:center;animation:blink 3.4s infinite}
 .hero .in.throw{animation:throw .4s ease-out}
 .hero .in.climb{animation:climb .3s ease-out}
-.target{position:absolute;left:0;top:0;font-size:90px;line-height:90px;width:90px;height:90px;text-align:center}
+.target{position:absolute;left:0;top:0;font-size:90px;line-height:90px;width:90px;height:90px;text-align:center;transition:scale .15s}
+.target.near{scale:1.3;filter:drop-shadow(0 0 12px #ffd23f)}
+.grip .armL{transform:rotate(118deg)}.grip .armR{transform:rotate(-118deg)}
+.cheer .armL{transform:rotate(83deg)}.cheer .armR{transform:rotate(-83deg)}
+#stage:has(#over.res) #ctl,#stage:has(#over.res) #hud{visibility:hidden}
+#over.res .stars{background:#fff;border-radius:99px;padding:.5vmin 5vmin 1.5vmin;box-shadow:0 1.2vmin 0 rgba(0,0,0,.25)}
+#big .wig{display:inline-block;animation:wiggle .3s infinite}
 .ball{position:absolute;left:0;top:0;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb27d,#e2452f);border:4px solid #333;overflow:hidden}
 .ball:after{content:"";position:absolute;left:-4px;right:-4px;top:20px;height:9px;background:#333;opacity:.8}
 .gym.tall{background:repeating-linear-gradient(#ffe9a8 0 58px,#f3d27c 58px 62px)}
@@ -109,7 +128,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 .basket{position:absolute;left:50%;top:-66px;margin-left:-36px;font-size:72px;line-height:1}
 .round{transition:transform .1s;touch-action:none;position:absolute;top:calc(6px + env(safe-area-inset-top));z-index:20;font-size:24px;line-height:44px;background:rgba(255,255,255,.65);border:0;border-radius:50%;width:44px;height:44px;padding:0;text-align:center}
 #home{z-index:12}#mute{right:calc(8px + env(safe-area-inset-right))}#home{left:calc(8px + env(safe-area-inset-left))}
-.round.holding{transform:scale(1.6);transition:transform .55s;background:#ffd23f}
+.round.holding{transform:scale(1.6);transition:transform 1s;background:#ffd23f}
 .spark{position:fixed;margin:-20px;font-size:34px;pointer-events:none;z-index:50;animation:floatup .5s ease-out forwards}
 #rot{display:none;position:fixed;inset:0;z-index:99;background:#2f9bff;font-size:30vmin;align-items:center;justify-content:center}
 @media (orientation:landscape) and (max-height:500px){#rot{display:flex}}
@@ -122,8 +141,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 .fan{position:absolute;bottom:calc(var(--floor) - 6px);width:64px;transform-origin:50% 100%}
 .fan svg{display:block;width:100%;overflow:visible}
 .fan.hop{animation:hop .4s ease-out}
-.crown{position:absolute;left:50%;top:-22%;transform:translateX(-50%) rotate(-8deg);font-size:2.2em;line-height:1;z-index:2}
-#menu .top .hero .crown{font-size:9vmin}#medals .hero .crown{font-size:13vmin}
+
+
 
 /* menu */
 #menu{background:linear-gradient(#34c36b,#b8f28a)}
@@ -131,10 +150,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 #menu .top{display:flex;align-items:center;gap:4vmin;font-size:10vmin;color:#fff;text-shadow:0 .6vmin 0 #1c8a45}
 #menu .top .hero{position:relative;width:26vmin;max-width:120px}
 #grid{display:grid;grid-template-columns:1fr 1fr;gap:4vmin;width:84%;margin-top:4vmin}
-.tile{position:relative;background:#fff;border-radius:6vmin;font-size:19vmin;line-height:1.4;text-align:center;box-shadow:0 1.4vmin 0 #1c8a45}
+.tile{position:relative;background:linear-gradient(var(--c1),var(--c2));border-radius:6vmin;font-size:17vmin;line-height:1.5;text-align:center;box-shadow:0 1.4vmin 0 rgba(0,0,0,.25);animation:pop .4s backwards;animation-delay:calc(var(--i)*70ms)}
+.tile i{font-style:normal;display:inline-block;background:#fff;border-radius:50%;width:1.35em;height:1.35em;line-height:1.35em;margin:.12em 0}
+.tile.next:before{content:"👇";position:absolute;left:50%;top:-5vmin;margin-left:-5vmin;font-size:10vmin;line-height:1;z-index:2;animation:bob .7s infinite}
 .tile:active{transform:scale(.93)}
 .tile.next{animation:pulse .9s infinite}
-.tile.done{background:#fff3b8}
+.tile.done{filter:saturate(.75)}
 .tile .badge{position:absolute;right:-2vmin;top:-3vmin;font-size:11vmin;line-height:1;animation:pop .5s}
 .tile .st{position:absolute;left:0;right:0;bottom:.8vmin;font-size:4.5vmin;line-height:1}
 
@@ -153,27 +174,28 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 
 /* medals */
 #medals{background:linear-gradient(#7a5cff,#ff7ac8)}
-#medals .hero{position:relative;width:32vmin;max-width:170px;margin-top:5vmin}
+#medals .hero{position:relative;width:32vmin;max-width:170px;margin-top:9vmin}
 #medals .big{font-size:22vmin;line-height:1;animation:pop .6s, pulse 1.2s .6s infinite}
 #medals .row{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5vmin;margin:3vmin 0 4vmin;max-width:96%}
-#medals .m{background:rgba(255,255,255,.9);border-radius:5vmin;padding:1.5vmin 0;width:27vmin;text-align:center;font-size:9vmin;line-height:1.1;animation:pop .5s backwards}
+#medals .m{position:relative;background:rgba(255,255,255,.9);border-radius:5vmin;padding:1.5vmin 0;width:27vmin;text-align:center;font-size:11vmin;line-height:1.15;animation:pop .5s backwards}
+#medals .m b{position:absolute;right:-1.5vmin;top:-2.5vmin;font-size:8vmin;line-height:1}
 #medals .m small{display:block;font-size:4.6vmin}
 #medals .cheer{color:#fff;font-size:6vmin;text-align:center;text-shadow:0 .5vmin 0 #5b2ca0,0 0 2vmin #5b2ca0;margin-top:1vmin}
 #medals>*:not(.conf){position:relative;z-index:1}
-@media (max-height:600px){#medals .big{font-size:14vmin}#medals .hero{width:22vmin}#medals .m{font-size:7vmin}#grid{gap:2.5vmin}.tile{font-size:15vmin}#menu .top .hero{width:18vmin}}
+@media (max-height:600px){#medals .big{font-size:14vmin}#medals .hero{width:22vmin;margin-top:7vmin}#medals .m{font-size:7vmin}#grid{gap:2.5vmin}.tile{font-size:13vmin}#menu .top .hero{width:18vmin}}
 .conf{z-index:0;position:absolute;top:0;width:12px;height:18px;border-radius:3px;animation:fall linear infinite;pointer-events:none}
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="title" class="screen on">
+  <div id="title" class="screen on burst">
     <h1>FIT KIDS<br><span>GAMES!</span></h1>
     <div class="crew" id="crew"></div>
     <button id="play" class="btn" aria-label="Play">▶</button>
-    <small>Functional fitness fun for little athletes</small>
+    <small>📱 Shake the phone or tap!</small>
   </div>
 
-  <div id="pick" class="screen">
+  <div id="pick" class="screen burst">
     <div class="q">👇</div>
     <div class="row" id="chars"></div>
   </div>
@@ -191,7 +213,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
     <div id="over"></div>
   </div>
 
-  <div id="medals" class="screen">
+  <div id="medals" class="screen burst">
     <div class="big">🏆</div>
     <div class="hero" id="champ"></div>
     <div class="cheer">When you win, we all win!</div>
@@ -221,7 +243,7 @@ const CHARS = {
   bear:  { fur: '#c68a56', inner: '#f3d2b0', shirt: '#2f9bff' },
   cat:   { fur: '#ffb13d', inner: '#fff0d0', shirt: '#34c36b' },
 };
-function heroSVG(kind) {
+function heroSVG(kind, crown) {
   const c = CHARS[kind], S = 'stroke="#333" stroke-width="3"';
   const ears = {
     bunny: `<ellipse cx="44" cy="12" rx="9" ry="22" fill="${c.fur}" ${S}/><ellipse cx="44" cy="13" rx="4" ry="14" fill="${c.inner}"/><ellipse cx="76" cy="12" rx="9" ry="22" fill="${c.fur}" ${S}/><ellipse cx="76" cy="13" rx="4" ry="14" fill="${c.inner}"/>`,
@@ -238,6 +260,7 @@ function heroSVG(kind) {
     ${ears}
     <circle cx="60" cy="52" r="32" fill="${c.fur}" ${S}/>
     <path d="M31 40 Q60 24 89 40" fill="none" stroke="#ffd23f" stroke-width="8" stroke-linecap="round"/>
+    ${crown ? '<text x="60" y="24" font-size="40" text-anchor="middle" transform="rotate(-8 60 24)">👑</text>' : ''}
     <g class="fa"><g class="eyes"><circle cx="48" cy="54" r="5" fill="#333"/><circle cx="72" cy="54" r="5" fill="#333"/>
     <circle cx="49.5" cy="52.5" r="1.8" fill="#fff"/><circle cx="73.5" cy="52.5" r="1.8" fill="#fff"/></g>
     <path d="M50 67 Q60 79 70 67 Z" fill="#ff6b81" ${S} stroke-linejoin="round"/></g>
@@ -322,7 +345,7 @@ const Store = {
 /* ---------- Input: every event listens for one "action" (shake or tap) ---------- */
 const Input = {
   handler: null, lastShake: 0, motionOn: false, tilt: null, pointerX: null, pointerDown: false,
-  fire(src) { if (this.handler) this.handler(src); },
+  fire(src) { if (this.handler && !isLandscape()) this.handler(src); },
   async enableMotion() {
     if (this.motionOn) return;
     try {
@@ -346,9 +369,9 @@ const big = $('#big');
 const press = e => { e.preventDefault(); big.classList.add('down'); setTimeout(() => big.classList.remove('down'), 90); Input.fire('tap'); };
 const stageEl = $('#stage');
 const trackX = e => { Input.pointerX = e.clientX - $('#app').getBoundingClientRect().left; };
-stageEl.addEventListener('pointerdown', e => { Input.pointerDown = true; trackX(e); press(e); });
-stageEl.addEventListener('pointermove', e => { if (Input.pointerDown) trackX(e); });
-['pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, () => { Input.pointerDown = false; }));
+stageEl.addEventListener('pointerdown', e => { if (Input.pointerId == null) { Input.pointerId = e.pointerId; Input.pointerDown = true; trackX(e); } press(e); });
+stageEl.addEventListener('pointermove', e => { if (e.pointerId === Input.pointerId) trackX(e); });
+['pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, e => { if (e.pointerId === Input.pointerId) { Input.pointerId = null; Input.pointerDown = false; } }));
 document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
@@ -357,7 +380,7 @@ document.addEventListener('dblclick', e => e.preventDefault());
 const scene = $('#scene'), hud = $('#hud'), over = $('#over');
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
 function fx(emoji, x, y) { const f = el('fx', emoji, scene); f.style.left = (x - 30) + 'px'; f.style.top = (y - 30) + 'px'; setTimeout(() => f.remove(), 800); }
-function cheerFans() { document.querySelectorAll('.fan').forEach((f, k) => setTimeout(() => { f.classList.remove('hop'); void f.offsetWidth; f.classList.add('hop', 'cheer'); }, k * 90)); }
+function cheerFans() { document.querySelectorAll('.fan').forEach((f, k) => setTimeout(() => { f.classList.remove('hop'); void f.offsetWidth; f.classList.add('hop', 'cheer'); setTimeout(() => f.classList.remove('cheer'), 500); }, k * 90)); }
 function hudStars(n) { hud.innerHTML = '<span class="s">⭐</span>'.repeat(n); return i => { const s = hud.children[i]; if (s) s.classList.add('lit'); cheerFans(); }; }
 function hudBar(icon, end) {
   hud.innerHTML = `<div id="bar"><i></i><b>${icon}</b><u>${end}</u></div>`;
@@ -379,7 +402,7 @@ function gymScene(props = '') {
 
 /* ---------- The three events. Each: {icon, say, setup(), action(), update(dt), done, stars()} ---------- */
 const Burpees = {
-  icon: '🤸', say: 'Burpees! Shake, shake, shake!', goal: 10,
+  icon: '🤸', say: 'Burpee time! Down to the floor, then jump up high!', cue: true, real: 'Ten burpees! You kept going! Now show me one real burpee!', goal: 10,
   setup() {
     gymScene();
     this.hero = makeHero(scene);
@@ -401,10 +424,10 @@ const Burpees = {
 };
 
 const BoxJumps = {
-  icon: '📦', say: 'Box jumps! Jump over the box!', goal: 6, noAuto: true,
+  icon: '📦', say: 'Box jumps! Jump up onto the box. Soft, quiet feet!', cue: true, real: 'Soft landings! Now show me a real big jump!', goal: 6, noAuto: true,
   setup() {
     gymScene('');
-    this.W = scene.clientWidth; this.hx = this.W * .27;
+    this.W = scene.clientWidth; this.hx = this.W * .34;
     this.hero = makeHero(scene);
     this.hero.style.left = (this.hx - 60) + 'px'; this.hero.style.bottom = (FLOOR - 8) + 'px';
     this.light = hudStars(this.goal);
@@ -451,7 +474,7 @@ const BoxJumps = {
 };
 
 const Rowing = {
-  icon: '🛶', say: 'Row the boat! Row, row, row!', len: 2600,
+  icon: '🛶', say: 'Rowing! Push with your legs, then pull, pull, pull!', cue: true, real: 'You rowed all the way! Now row your arms for real!', len: 2600,
   setup() {
     scene.innerHTML = '';
     const r = el('river', '<div class="sun">🌞</div>', scene);
@@ -480,11 +503,11 @@ const Rowing = {
     this.last = now; this.started = true;
     this.v = Math.min(this.v + .05, .16); Sound.row(); this.hero.cheer();
     this.side = -this.side; this.oar.style.transform = `rotate(${this.side > 0 ? 28 : -34}deg)`;
-    fx('💦', this.hx + 40, scene.clientHeight * .56 + 90);
+    fx('💦', this.hx + 55, scene.clientHeight * .56 + 135);
   },
   update(dt) {
     this.bobT += dt;
-    if (this.started && Math.random() < dt * .5) fx(['🐟', '🐸', '🐢'][Math.random() * 3 | 0], this.W * (.5 + Math.random() * .4), scene.clientHeight * (.5 + Math.random() * .25));
+    if (this.started && Math.random() < dt * .5) { const f = el('fx peek', ['🐟', '🐸', '🐢'][Math.random() * 3 | 0], scene); f.style.left = this.W * (.62 + Math.random() * .3) - 30 + 'px'; f.style.top = scene.clientHeight * (.68 + Math.random() * .18) - 30 + 'px'; setTimeout(() => f.remove(), 900); }
     if (this.started) {
       this.t += dt; this.v *= Math.exp(-1.0 * dt);
       this.p = Math.min(1, this.p + (this.v + .012) * dt);
@@ -502,7 +525,7 @@ const Rowing = {
 };
 
 const WallBalls = {
-  icon: '🎯', say: 'Wall balls! Throw the ball at the target!', goal: 8,
+  icon: '🎯', say: 'Wall balls! Squat down low, then throw up high!', cue: true, real: 'Strong legs, strong throw! Now show me a real squat!', goal: 8,
   setup() {
     gymScene();
     this.W = scene.clientWidth; this.H = scene.clientHeight;
@@ -521,9 +544,9 @@ const WallBalls = {
   update(dt) {
     if (this.n || this.state !== 'held') this.t += dt;
     this.tt += dt;
-    const mid = this.W / 2, tx = mid + Math.sin(this.tt * 1.3) * this.W * .26, ty = this.H * .22;
+    const mid = this.W / 2, tx = mid + Math.sin(this.tt * 1.3) * this.W * .26, ty = this.H * .28;
     this.tx = tx; const near = Math.abs(tx - mid) < this.W * .09;
-    this.target.style.transform = `translate(${tx - 45}px,${ty - 45}px) scale(${near ? 1.3 : 1})`;
+    this.target.style.transform = `translate(${tx - 45}px,${ty - 45}px)`; this.target.classList.toggle('near', near);
     this.hero.pose('up', this.state === 'held');
     let bx = mid, by = this.hy;
     if (this.state === 'up') {
@@ -546,7 +569,7 @@ const WallBalls = {
 };
 
 const RopeClimb = {
-  icon: '🔔', say: 'Rope climb! Climb up and ring the bell!', steps: 14, world: 1700,
+  icon: '🔔', say: 'Rope climb! Reach and pull, all the way to the bell!', cue: true, real: 'You rang the bell! Now reach up high to the sky!', steps: 14, world: 1700,
   setup() {
     scene.innerHTML = '';
     this.wall = el('gym tall', '', scene);
@@ -556,11 +579,11 @@ const RopeClimb = {
     this.things = [];
     const add = (emoji, wy, x, size) => { const d = el('w', emoji, this.wall); d.style.left = x; if (size) d.style.fontSize = size; this.things.push({ d, wy }); return d; };
     ['🪟', '🖼️', '🕐', '🪟', '🎈', '🐦', '☁️', '🌈'].forEach((e, i) => add(e, 330 + i * 185, i % 2 ? '70%' : '6%'));
-    this.bell = add('🔔', this.world + 300, 'calc(50% - 60px)', '120px');
+    this.bell = add('🔔', this.world + 300, 'calc(50% - 75px)', '120px');
     this.floor = el('floor', '', this.wall);
     this.hero = makeHero(scene);
     this.hero.style.left = 'calc(50% - 60px)'; this.hero.style.bottom = (FLOOR - 30) + 'px';
-    this.bar = hudBar('🧗', '🔔'); this.hero.pose('up', true);
+    this.bar = hudBar('🧗', '🔔'); this.hero.pose('grip', true);
     this.p = 0; this.tp = 0; this.n = 0; this.t = 0; this.last = 0; this.rung = 0; this.done = false;
   },
   action() {
@@ -568,7 +591,7 @@ const RopeClimb = {
     if (this.tp >= 1 || now - this.last < 200) return;
     this.last = now; this.n++; this.tp = Math.min(1, this.n / this.steps);
     this.hero.anim('climb'); this.hero.cheer(); Sound.tone(260 * 2 ** (this.n / 12), .14, 'square');
-    if (this.tp >= 1) { Sound.bell(); this.bell.style.animation = 'wiggle .2s 6'; shake(); }
+    if (this.tp >= 1) { Sound.bell(); this.bell.style.animation = 'ring .2s 6'; shake(); }
   },
   update(dt) {
     if (this.n) this.t += dt;
@@ -584,9 +607,9 @@ const RopeClimb = {
   stars() { return this.t < 7 ? 3 : this.t < 13 ? 2 : 1; },
 };
 
-const FOODS = ['🍎', '🍌', '🥕', '🥦', '🍓', '🍊', '🍇', '🥑', '💧'];
+const FOODS = ['🍎', '🍌', '🥕', '🥦', '🍓', '🍊', '🍇', '🥑', '💧', '🥚', '🧀', '🥛', '🍞'];
 const SnackCatch = {
-  icon: '🍎', say: 'Snack time! Tilt the phone to catch the yummy food!', sayTouch: 'Snack time! Slide your finger to catch the yummy food!', goal: 10, noBtn: true, noAuto: true,
+  icon: '🍎', say: 'Snack time! Strong bodies need yummy fuel. Tilt to catch it!', sayTouch: 'Snack time! Strong bodies need yummy fuel. Slide your finger to catch it!', real: 'All fuelled up! Time for a big drink of water!', goal: 10, noBtn: true, noAuto: true,
   how: '<span>📱</span><em>↔️</em>', howTouch: '<em>👆</em><span>↔️</span>',
   setup() {
     scene.innerHTML = '';
@@ -594,7 +617,7 @@ const SnackCatch = {
     this.W = scene.clientWidth; this.H = scene.clientHeight;
     this.hero = makeHero(scene);
     this.hero.style.left = '-60px'; this.hero.style.bottom = (FLOOR - 60) + 'px';
-    el('basket', '🧺', this.hero);
+    el('basket', '🧺', this.hero.inner); this.lastPX = 0; this.still = 9;
     this.catchY = this.H - (FLOOR - 60) - 200;
     this.x = this.W / 2; this.items = []; this.spawn = .4; this.n = 0; this.t = 0; this.done = false;
     this.light = hudStars(this.goal); Input.pointerX = null; this.miss = 0; this.idle = 0; this.lastTilt = Input.tilt || 0;
@@ -603,10 +626,14 @@ const SnackCatch = {
   action() {},
   update(dt) {
     this.t += dt;
-    const moving = Input.pointerDown || (Input.tilt != null && Math.abs(Input.tilt - this.lastTilt) > 2);
+    const px = Input.pointerX || 0;
+    if (Input.pointerDown && Math.abs(px - this.lastPX) > 12) { this.lastPX = px; this.still = 0; } else this.still += dt;
+    const finger = Input.pointerDown && this.still < 1.5;
+    const moving = finger || (Input.tilt != null && Math.abs(Input.tilt - this.lastTilt) > 2);
     if (moving) { this.idle = 0; this.lastTilt = Input.tilt || 0; } else this.idle += dt;
+    this.active = moving;
     const magnet = this.idle > 4 ? 1.8 : .2;                    // if nobody is steering, the snacks come to you
-    if (Input.pointerDown && Input.pointerX != null) this.x += (Input.pointerX - this.x) * Math.min(1, dt * 12);
+    if (finger && Input.pointerX != null) this.x += (Input.pointerX - this.x) * Math.min(1, dt * 12);
     else if (Input.tilt != null) this.x += clamp(Input.tilt / 22, -1, 1) * this.W * 1.4 * dt;
     else if (Input.pointerX != null) this.x += (Input.pointerX - this.x) * Math.min(1, dt * 12);
     this.x = clamp(this.x, 50, this.W - 50);
@@ -635,6 +662,7 @@ const SnackCatch = {
 };
 
 const EVENTS = [Burpees, BoxJumps, Rowing, WallBalls, RopeClimb, SnackCatch];
+const Best = Store.best;
 
 /* ---------- Game flow ---------- */
 let raf = 0, runId = 0;
@@ -642,10 +670,11 @@ async function runEvent(i) {
   const ev = EVENTS[i], id = ++runId;
   show('stage'); cancelAnimationFrame(raf); Input.handler = null;
   $('#ctl').style.display = ev.noBtn ? 'none' : '';
+  big.innerHTML = Input.motionOn ? '<span class="wig">📱</span>' : '👆'; setTimeout(() => { if (id === runId) big.innerHTML = '👆'; }, 9000);
   fit(); ev.setup(); ev.update(0);
-  const seen = !!Session.me.results[i], touch = !Input.motionOn;
+  const seen = !!Best[i], touch = !Input.motionOn;
   over.className = 'on';
-  const say = touch && ev.sayTouch || ev.say;
+  const say = (touch && ev.sayTouch || ev.say) + (ev.cue ? (touch ? ' Tap, tap, tap!' : ' Shake, shake, shake!') : '');
   over.innerHTML = `<div class="icon">${ev.icon}</div><div class="how">${touch ? (ev.howTouch || '<em>👆</em>') : (ev.how || '<span>📱</span><em>👆</em>')}</div>`;
   Sound.say(say);
   await wait(seen ? 900 : 2200); if (id !== runId) return;
@@ -660,6 +689,7 @@ async function runEvent(i) {
       const dt = Math.min(.05, (now - prev) / 1000); prev = now;
       if (isLandscape()) { lastAct = now; raf = requestAnimationFrame(loop); return; }
       const idle = (now - lastAct) / 1000;                       // nobody gets stuck: remind, then lend a hand
+      if (ev.active) lastAct = now;
       if (idle > 6 && !nagged) { nagged = true; Sound.say(say); }
       if (idle > 11 && !ev.noAuto) { autoT += dt; if (autoT > 1.3) { autoT = 0; ev.action('auto'); } }
       ev.update(dt);
@@ -671,13 +701,13 @@ async function runEvent(i) {
   Input.handler = null;
   const stars = ev.stars();
   if (id !== runId) return;
-  const res = Session.me.results, wasAll = EVENTS.every((_, k) => res[k]), old = res[i] ? res[i].stars : 0;
-  res[i] = { stars: Math.max(old, stars) }; Store.save(i, res[i].stars);
+  const res = Session.me.results, wasAll = EVENTS.every((_, k) => res[k]), old = Best[i] || 0;
+  Best[i] = Math.max(old, stars); res[i] = { stars: Best[i] }; Store.save(i, Best[i]);
   if (ev.hero) ev.hero.anim('dance');
-  Sound.fanfare(); Sound.say(stars > old && old ? 'New best!' : ['Great job!', 'Awesome!', 'You did it!', 'Super strong!', 'Wow!', 'Yummy!'][i]);
+  Sound.fanfare(); setTimeout(() => { if (id === runId) Sound.say((stars > old && old ? 'New best! ' : '') + ev.real); }, 750);
   over.className = 'on res';
   over.innerHTML = `<div class="icon">🏅</div><div class="stars">${Array.from({ length: stars }, (_, k) => `<span style="animation-delay:${.3 + k * .25}s">⭐</span>`).join('')}</div>`;
-  await wait(2600); if (id !== runId) return;
+  await wait(4200); if (id !== runId) return;
   if (!wasAll && EVENTS.every((_, k) => res[k])) medals(); else menu();
 }
 
@@ -685,24 +715,31 @@ function menu() {
   runId++; cancelAnimationFrame(raf); Input.handler = null; over.className = '';
   const me = Session.me, res = me.results, id = runId;
   show('menu');
-  const total = EVENTS.reduce((n, _, i) => n + (res[i] ? res[i].stars : 0), 0);
-  $('#mhero').innerHTML = `${total >= EVENTS.length * 3 ? '<div class="crown">👑</div>' : ''}<div class="in dance">${heroSVG(me.char)}</div>`;
-  $('#total').textContent = '⭐ ' + total + '/' + EVENTS.length * 3;
+  const total = EVENTS.reduce((n, _, i) => n + (Best[i] || 0), 0);
+  $('#mhero').innerHTML = `<div class="in dance">${heroSVG(me.char, total >= EVENTS.length * 3)}</div>`;
+  $('#total').textContent = '⭐ ' + total;
   $('#trophy').style.display = EVENTS.every((_, i) => res[i]) ? '' : 'none';
   const next = EVENTS.findIndex((_, i) => !res[i]);
-  $('#grid').innerHTML = EVENTS.map((ev, i) => `<div class="tile ${res[i] ? 'done' : ''} ${i === next ? 'next' : ''}" data-i="${i}">${ev.icon}${res[i] ? `<span class="badge">🥇</span><span class="st">${'⭐'.repeat(res[i].stars)}</span>` : ''}</div>`).join('');
+  const COL = [['#ff8a8a', '#ff5a5f'], ['#ffc46b', '#ff9a2e'], ['#7cc4ff', '#2f9bff'], ['#c9a2ff', '#8e5cf7'], ['#ffe27a', '#ffc21f'], ['#9be77f', '#34c36b']];
+  $('#grid').innerHTML = EVENTS.map((ev, i) => `<div class="tile ${res[i] ? 'done' : ''} ${i === next ? 'next' : ''}" role="button" data-i="${i}" style="--i:${i};--c1:${COL[i][0]};--c2:${COL[i][1]}"><i>${ev.icon}</i>${res[i] ? '<span class="badge">🥇</span>' : ''}${Best[i] ? `<span class="st">${'⭐'.repeat(Best[i])}</span>` : ''}</div>`).join('');
   if (!res.some(Boolean)) Sound.say('Pick a game!');
+  let shakes = [];
   // shaking on the menu starts the next game, so a non-reader never has to navigate
-  setTimeout(() => { if (id === runId) Input.handler = src => { if (src === 'shake') runEvent(next >= 0 ? next : Math.random() * EVENTS.length | 0); }; }, 1800);
+  setTimeout(() => { if (id === runId) Input.handler = src => {
+    if (src !== 'shake') return;
+    const now = performance.now(); shakes = shakes.filter(t => now - t < 1500); shakes.push(now);   // three good shakes, not one bump
+    if (shakes.length >= 3) runEvent(next >= 0 ? next : Math.random() * EVENTS.length | 0);
+  }; }, 3000);
 }
 
 function medals() {
   show('medals');
-  $('#champ').innerHTML = `<div class="in dance">${heroSVG(Session.me.char)}</div>`;
-  runId++; Input.handler = null;
-  $('#mrow').innerHTML = EVENTS.map((ev, k) => { const r = Session.me.results[k] || { stars: 1 }; return `<div class="m" style="animation-delay:${.4 + k * .3}s">🥇<small>${ev.icon}</small><small>${'⭐'.repeat(r.stars)}</small></div>`; }).join('');
+  $('#champ').innerHTML = `<div class="in dance">${heroSVG(Session.me.char, EVENTS.reduce((n, _, i) => n + (Best[i] || 0), 0) >= EVENTS.length * 3)}</div>`;
+  runId++; Input.handler = null; const id = runId;
+  $('#mrow').innerHTML = EVENTS.map((ev, k) => `<div class="m" style="animation-delay:${.4 + k * .3}s">${ev.icon}<b>🥇</b><small>${'⭐'.repeat(Best[k] || 1)}</small></div>`).join('');
+  EVENTS.forEach((_, k) => setTimeout(() => { if (id === runId) Sound.star(); }, 400 + k * 300));
   const again = $('#again'); again.style.visibility = 'hidden';            // so happy mashing can't skip the party
-  setTimeout(() => { again.style.visibility = ''; again.style.animation = 'pop .4s'; }, 3500);
+  const showAgain = () => { if (id === runId) { again.style.visibility = ''; again.style.animation = 'pop .4s'; } };
   document.querySelectorAll('.conf').forEach(c => c.remove());
   const cols = ['#ffd23f', '#ff5a5f', '#34c36b', '#2f9bff', '#fff', '#ff7ac8'];
   for (let k = 0; k < 46; k++) {
@@ -711,21 +748,22 @@ function medals() {
     c.style.animationDuration = (2.2 + Math.random() * 2.5) + 's'; c.style.animationDelay = (-Math.random() * 4) + 's';
   }
   Sound.fanfare(); setTimeout(() => Sound.fanfare(), 1100);
-  Sound.say('Hooray! You are a champion! When you win, we all win!');
+  Sound.say('Hooray! You did every single one! When you win, we all win!');
   // Finale: off the screen and onto your feet. The hero leads five real jumps.
-  const id = runId, champ = $('#champ .in');
+  const champ = $('#champ .in');
   (async () => {
-    await wait(7000); if (id !== runId) return;
-    Sound.say('Now your turn! Jump with me!'); await wait(2600);
+    await wait(5500); if (id !== runId) return;
+    Sound.say('Phone down! Stand up tall! Five big jumps with me!'); await wait(3600);
     for (let n = 1; n <= 5; n++) {
       if (id !== runId) return;
-      champ.classList.remove('dance', 'burpee'); void champ.offsetWidth; champ.classList.add('burpee', 'cheer', 'up'); Sound.jump(); Sound.say(String(n)); await wait(1100);
+      champ.classList.remove('dance', 'jumpalong'); void champ.offsetWidth; champ.classList.add('jumpalong', 'cheer', 'up'); Sound.jump(); Sound.say(String(n)); await wait(1100);
     }
-    if (id !== runId) return; champ.classList.remove('burpee'); champ.classList.add('dance'); Sound.fanfare(); Sound.say('High five!');
+    if (id !== runId) return; champ.classList.remove('jumpalong'); champ.classList.add('dance'); Sound.fanfare(); Sound.say('High five a grown-up!'); showAgain();
   })();
 }
 
 function pickScreen() {
+  runId++; Input.handler = null; document.querySelectorAll('#pick .c').forEach(c => c.classList.remove('out', 'in2', 'cheer', 'up'));
   show('pick');
   Sound.say('Pick your friend!');
 }
@@ -742,17 +780,19 @@ $('#play').addEventListener('click', async () => {
 });
 $('#chars').addEventListener('click', e => {
   const c = e.target.closest('.c'); if (!c) return;
+  if (c.classList.contains('in2') || c.classList.contains('out')) return;
   Session.me.char = c.dataset.k; try { localStorage.setItem('fkg-char', c.dataset.k); } catch (e) {}
-  Sound.star(); menu();
+  document.querySelectorAll('#pick .c').forEach(o => o.classList.add(o === c ? 'in2' : 'out')); c.classList.add('cheer');
+  Sound.star(); Sound.jump(); setTimeout(menu, 600);
 });
 $('#again').addEventListener('click', () => { Sound.unlock(); menu(); });
 $('#trophy').addEventListener('click', () => medals());
 $('#mhero').addEventListener('click', () => pickScreen());
 $('#grid').addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) { Sound.star(); runEvent(+t.dataset.i); } });
 // Corner buttons need a short hold, so little fingers can't quit or mute by accident.
-function hold(btn, fn, ms = 550) {
+function hold(btn, fn, ms = 1000) {
   let t = 0; const stop = () => { clearTimeout(t); btn.classList.remove('holding'); };
-  btn.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); btn.classList.add('holding'); t = setTimeout(() => { stop(); fn(); }, ms); });
+  btn.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); clearTimeout(t); btn.classList.add('holding'); t = setTimeout(() => { stop(); if (!Input.pointerDown) fn(); }, ms); });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(k => btn.addEventListener(k, stop));
 }
 hold($('#home'), () => { try { speechSynthesis.cancel(); } catch (e) {} menu(); });
@@ -760,7 +800,7 @@ hold($('#mute'), () => { Sound.unlock(); Music.toggle(); });
 // Every touch makes a sparkle.
 $('#app').addEventListener('pointerdown', e => { const d = el('spark', '✨', document.body); d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px'; setTimeout(() => d.remove(), 500); }, true);
 // Stars earned on this phone are remembered.
-{ const b = Store.best; EVENTS.forEach((_, i) => { if (b[i]) Session.me.results[i] = { stars: b[i] }; }); try { const k = localStorage.getItem('fkg-char'); if (CHARS[k]) Session.me.char = k; } catch (e) {} }
+{ try { const k = localStorage.getItem('fkg-char'); if (CHARS[k]) Session.me.char = k; } catch (e) {} }
 fit(); addEventListener('resize', fit);
 </script>
 </body>
