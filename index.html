@@ -6,13 +6,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#2f9bff">
 <title>Fit Kids Games</title>
+<meta property="og:title" content="Fit Kids Games">
+<meta property="og:description" content="Shake, jump and row! A tiny functional fitness game for little athletes. Everybody gets a medal.">
+<meta property="og:image" content="https://jarlath-phelan.github.io/fit-kids-games/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏅</text></svg>">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"Arial Rounded MT Bold","Chalkboard SE","Comic Sans MS",system-ui,sans-serif;touch-action:none;overscroll-behavior:none}
-#app{position:fixed;inset:0;max-width:560px;margin:0 auto;overflow:hidden;background:#8fd3ff}
+#app{--floor:230px;position:fixed;inset:0;max-width:560px;margin:0 auto;overflow:hidden;background:#8fd3ff}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.screen.on{display:flex}
+.screen.on{display:flex;animation:scr .25s}
+@keyframes scr{0%{opacity:0;transform:scale(1.05)}100%{opacity:1;transform:none}}
+@keyframes shk{0%,100%{transform:none}25%{transform:translate(5px,-4px)}75%{transform:translate(-5px,3px)}}
+#scene.shk{animation:shk .14s}
 .btn{border:0;border-radius:999px;background:#ffd23f;color:#333;font:inherit;font-size:9vmin;padding:4vmin 12vmin;box-shadow:0 1.6vmin 0 #d99a00,0 2.4vmin 3vmin rgba(0,0,0,.25);cursor:pointer;transition:transform .08s}
 .btn:active,.btn.down{transform:translateY(1.2vmin);box-shadow:0 .4vmin 0 #d99a00}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
@@ -21,7 +29,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
 @keyframes fall{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
 @keyframes floatup{0%{opacity:1;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-140px) scale(1.5)}}
-@keyframes burpee{0%{transform:none}28%{transform:translateY(8px) scale(1.25,.55)}60%{transform:translateY(-150px) scale(.9,1.15)}100%{transform:none}}
+@keyframes burpee{0%{transform:none}16%{transform:translateY(6px) rotate(78deg)}30%{transform:translateY(6px) rotate(78deg)}42%{transform:scale(1.2,.7)}68%{transform:translateY(-150px) scale(.9,1.15)}100%{transform:none}}
 @keyframes dance{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-26px)}}
 
 /* title */
@@ -44,10 +52,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 
 /* stage */
 #stage{justify-content:flex-start;padding:0}
-#hud{position:absolute;top:calc(8px + env(safe-area-inset-top));left:0;right:0;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:1vmin;font-size:8vmin;padding:0 3vmin;pointer-events:none}
-#hud .s{filter:grayscale(1) brightness(1.6);opacity:.55;transition:.2s}
+#hud{position:absolute;top:calc(8px + env(safe-area-inset-top));left:0;right:0;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:.5vmin;font-size:5.8vmin;padding:0 56px;pointer-events:none}
+#hud .s{filter:grayscale(1) brightness(.6);opacity:.45;transition:.2s}
 #hud .s.lit{filter:none;opacity:1;animation:pop .35s}
-#bar{width:86%;height:7vmin;background:#fff;border-radius:99px;border:4px solid #333;position:relative;margin-top:2vmin}
+#bar{width:92%;height:7vmin;background:#fff;border-radius:99px;border:4px solid #333;position:relative;margin-top:2vmin}
 #bar i{position:absolute;left:0;top:0;bottom:0;background:#7ed957;border-radius:99px;width:0}
 #bar b{position:absolute;top:-3.5vmin;font-size:10vmin;transform:translateX(-50%) scaleX(-1);left:0}
 #bar u{position:absolute;right:-3vmin;top:-4vmin;font-size:10vmin;text-decoration:none}
@@ -57,19 +65,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 .hero{position:absolute;width:120px;transform-origin:50% 100%;will-change:transform}
 .hero svg,.c svg,.crew svg{display:block;width:100%;height:auto;overflow:visible}
 .hero .in{transform-origin:50% 100%}
-.hero .in.burpee{animation:burpee .42s ease-out}
+.hero .in.burpee{animation:burpee .5s ease-out}
 .hero .in.dance{animation:dance .5s infinite}
 .fx{position:absolute;font-size:60px;pointer-events:none;animation:floatup .8s ease-out forwards;z-index:4}
-.num{position:absolute;left:0;right:0;top:20%;text-align:center;font-size:40vmin;color:#fff;text-shadow:0 1.2vmin 0 #ff5a5f,0 2vmin 3vmin rgba(0,0,0,.3);pointer-events:none;z-index:4}
+.num{position:absolute;left:0;right:0;top:9%;text-align:center;font-size:26vmin;color:#fff;text-shadow:0 1.2vmin 0 #ff5a5f,0 2vmin 3vmin rgba(0,0,0,.3);pointer-events:none;z-index:4}
 .num.go{animation:pop .3s}
 
 /* gym scene */
 .gym{position:absolute;inset:0;background:linear-gradient(#ffe9a8 0,#ffd98a 100%)}
-.gym .door{position:absolute;left:8%;right:8%;top:16%;bottom:230px;border-radius:14px 14px 0 0;border:6px solid #b9bcc6;background:repeating-linear-gradient(#e9edf5 0 26px,#cfd5e2 26px 30px);opacity:.9}
+.gym .door{position:absolute;left:8%;right:8%;top:16%;bottom:var(--floor);border-radius:14px 14px 0 0;border:6px solid #b9bcc6;background:repeating-linear-gradient(#e9edf5 0 26px,#cfd5e2 26px 30px);opacity:.9}
 .gym .flag{position:absolute;top:13%;left:0;right:0;text-align:center;font-size:9vmin;letter-spacing:1vmin}
-.floor{position:absolute;left:0;right:0;bottom:0;height:230px;background:#3d3d4a radial-gradient(#5a5a6b 1.5px,transparent 2px) 0 0/22px 22px;border-top:8px solid #2b2b35}
-.prop{position:absolute;bottom:222px;font-size:64px}
-.box{position:absolute;bottom:230px;width:76px;background:#e2b06b;border:5px solid #8a5a22;border-radius:8px;box-shadow:inset 0 0 0 6px #edc68d}
+.floor{position:absolute;left:0;right:0;bottom:0;height:var(--floor);background:#3d3d4a radial-gradient(#5a5a6b 1.5px,transparent 2px) 0 0/22px 22px;border-top:8px solid #2b2b35}
+.prop{position:absolute;bottom:calc(var(--floor) - 8px);font-size:64px}
+.box{position:absolute;bottom:var(--floor);width:76px;background:#e2b06b;border:5px solid #8a5a22;border-radius:8px;box-shadow:inset 0 0 0 6px #edc68d}
 .box:after{content:"";position:absolute;left:50%;top:50%;width:26px;height:12px;margin:-6px -13px;border-radius:9px;background:#8a5a22}
 
 /* river */
@@ -79,12 +87,55 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 .w{position:absolute;font-size:70px;white-space:nowrap}
 .boat{position:absolute;width:210px}
 .boat svg{display:block;width:100%;overflow:visible}
-.boat .hero{left:52px;bottom:38px;width:96px}
+.boat .hero{left:52px;bottom:14px;width:96px}
 .oar{transform-origin:105px 78px;transition:transform .18s}
+
+/* wall balls, rope, snacks */
+@keyframes throw{0%{transform:none}30%{transform:scale(1.15,.75)}60%{transform:translateY(-40px) scale(.95,1.1)}100%{transform:none}}
+@keyframes climb{0%{transform:none}35%{transform:translateY(-16px) rotate(-9deg)}70%{transform:translateY(-6px) rotate(9deg)}100%{transform:none}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 3.4s infinite}
+.hero .in.throw{animation:throw .4s ease-out}
+.hero .in.climb{animation:climb .3s ease-out}
+.target{position:absolute;left:0;top:0;font-size:90px;line-height:90px;width:90px;height:90px;text-align:center}
+.ball{position:absolute;left:0;top:0;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb27d,#e2452f);border:4px solid #333;overflow:hidden}
+.ball:after{content:"";position:absolute;left:-4px;right:-4px;top:20px;height:9px;background:#333;opacity:.8}
+.gym.tall{background:repeating-linear-gradient(#ffe9a8 0 58px,#f3d27c 58px 62px)}
+.rope{position:absolute;left:calc(50% - 9px);width:18px;top:0;bottom:0;border-radius:9px;background:repeating-linear-gradient(-35deg,#c9995a 0 10px,#8a5a22 10px 14px);border:3px solid #333}
+.gym.tall .w{left:0;top:0;font-size:80px}
+.park{position:absolute;inset:0;background:linear-gradient(#8fd3ff,#d4f0ff)}
+.floor.grass{background:#5fc94f radial-gradient(#7fe06c 2px,transparent 3px) 0 0/26px 26px;border-top-color:#3fa83a}
+.food{position:absolute;left:0;top:0;font-size:64px;line-height:64px;width:64px;text-align:center}
+.basket{position:absolute;left:50%;top:-66px;margin-left:-36px;font-size:72px;line-height:1}
+.round{transition:transform .1s;touch-action:none;position:absolute;top:calc(6px + env(safe-area-inset-top));z-index:20;font-size:24px;line-height:44px;background:rgba(255,255,255,.65);border:0;border-radius:50%;width:44px;height:44px;padding:0;text-align:center}
+#home{z-index:12}#mute{right:calc(8px + env(safe-area-inset-right))}#home{left:calc(8px + env(safe-area-inset-left))}
+.round.holding{transform:scale(1.6);transition:transform .55s;background:#ffd23f}
+.spark{position:fixed;margin:-20px;font-size:34px;pointer-events:none;z-index:50;animation:floatup .5s ease-out forwards}
+#rot{display:none;position:fixed;inset:0;z-index:99;background:#2f9bff;font-size:30vmin;align-items:center;justify-content:center}
+@media (orientation:landscape) and (max-height:500px){#rot{display:flex}}
+@media (prefers-reduced-motion:reduce){*{animation-iteration-count:1!important}.conf{display:none}}
+.fb{display:none}.cheer .fa,.dance .fa{display:none}.cheer .fb,.dance .fb{display:inline}
+.armL,.armR{transition:transform .15s}.armL{transform-origin:38px 98px}.armR{transform-origin:82px 98px}
+.up .armL,.dance .armL{transform:rotate(83deg)}.up .armR,.dance .armR{transform:rotate(-83deg)}
+
+/* menu */
+#menu{background:linear-gradient(#34c36b,#b8f28a)}
+#trophy{font-size:12vmin;animation:pulse 1s infinite}
+#menu .top{display:flex;align-items:center;gap:4vmin;font-size:10vmin;color:#fff;text-shadow:0 .6vmin 0 #1c8a45}
+#menu .top .hero{position:relative;width:26vmin;max-width:120px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:4vmin;width:84%;margin-top:4vmin}
+.tile{position:relative;background:#fff;border-radius:6vmin;font-size:19vmin;line-height:1.4;text-align:center;box-shadow:0 1.4vmin 0 #1c8a45}
+.tile:active{transform:scale(.93)}
+.tile.next{animation:pulse .9s infinite}
+.tile.done{background:#fff3b8}
+.tile .badge{position:absolute;right:-2vmin;top:-3vmin;font-size:11vmin;line-height:1;animation:pop .5s}
+.tile .st{position:absolute;left:0;right:0;bottom:.8vmin;font-size:4.5vmin;line-height:1}
 
 /* intro + result overlay */
 #over{position:absolute;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(20,40,90,.55);color:#fff;text-align:center}
 #over.on{display:flex}
+#over.res{justify-content:flex-start;padding-top:9vh;background:rgba(20,40,90,.3)}
+#over.res .icon{font-size:24vmin}
 #over .icon{font-size:38vmin;line-height:1.1;animation:pop .4s}
 #over .how{font-size:20vmin;display:flex;gap:6vmin;align-items:center}
 #over .how span{display:inline-block;animation:wiggle .35s infinite}
@@ -95,12 +146,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
 
 /* medals */
 #medals{background:linear-gradient(#7a5cff,#ff7ac8)}
-#medals .hero{position:relative;width:44vmin;max-width:230px}
-#medals .big{font-size:30vmin;line-height:1;animation:pop .6s, pulse 1.2s .6s infinite}
-#medals .row{display:flex;gap:4vmin;margin:3vmin 0 5vmin}
-#medals .m{background:rgba(255,255,255,.9);border-radius:5vmin;padding:2vmin 3vmin;text-align:center;font-size:11vmin;line-height:1.1;animation:pop .5s backwards}
-#medals .m small{display:block;font-size:5vmin}
-.conf{position:absolute;top:0;width:12px;height:18px;border-radius:3px;animation:fall linear infinite;pointer-events:none}
+#medals .hero{position:relative;width:32vmin;max-width:170px;margin-top:5vmin}
+#medals .big{font-size:22vmin;line-height:1;animation:pop .6s, pulse 1.2s .6s infinite}
+#medals .row{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5vmin;margin:3vmin 0 4vmin;max-width:96%}
+#medals .m{background:rgba(255,255,255,.9);border-radius:5vmin;padding:1.5vmin 0;width:27vmin;text-align:center;font-size:9vmin;line-height:1.1;animation:pop .5s backwards}
+#medals .m small{display:block;font-size:4.6vmin}
+#medals .cheer{color:#fff;font-size:6vmin;text-align:center;text-shadow:0 .5vmin 0 #5b2ca0,0 0 2vmin #5b2ca0;margin-top:1vmin}
+#medals>*:not(.conf){position:relative;z-index:1}
+@media (max-height:600px){#medals .big{font-size:14vmin}#medals .hero{width:22vmin}#medals .m{font-size:7vmin}#grid{gap:2.5vmin}.tile{font-size:15vmin}#menu .top .hero{width:18vmin}}
+.conf{z-index:0;position:absolute;top:0;width:12px;height:18px;border-radius:3px;animation:fall linear infinite;pointer-events:none}
 </style>
 </head>
 <body>
@@ -109,7 +163,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
     <h1>FIT KIDS<br><span>GAMES!</span></h1>
     <div class="crew" id="crew"></div>
     <button id="play" class="btn" aria-label="Play">▶</button>
-    <small>A functional fitness game for little athletes · shake the phone or tap</small>
+    <small>Functional fitness fun for little athletes</small>
   </div>
 
   <div id="pick" class="screen">
@@ -117,7 +171,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
     <div class="row" id="chars"></div>
   </div>
 
+  <div id="menu" class="screen">
+    <div class="top"><div class="hero" id="mhero"></div><div id="total"></div><div id="trophy">🏆</div></div>
+    <div id="grid"></div>
+  </div>
+
   <div id="stage" class="screen">
+    <button id="home" class="round" aria-label="Back to games (hold)">🏠</button>
     <div id="scene"></div>
     <div id="hud"></div>
     <div id="ctl"><button id="big" class="btn" aria-label="Go">👆</button></div>
@@ -127,9 +187,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2f9bff;font-family:"A
   <div id="medals" class="screen">
     <div class="big">🏆</div>
     <div class="hero" id="champ"></div>
+    <div class="cheer">When you win, we all win!</div>
     <div class="row" id="mrow"></div>
     <button id="again" class="btn" aria-label="Play again">🔁</button>
   </div>
+  <button id="mute" class="round" aria-label="Sound on or off (hold)">🔊</button>
+  <div id="rot">📱↩️</div>
 </div>
 
 <script>
@@ -162,32 +225,39 @@ function heroSVG(kind) {
   return `<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
     ${limb(48, 128, 46, 148)}${limb(72, 128, 74, 148)}
     <ellipse cx="42" cy="153" rx="12" ry="6" fill="#fff" ${S}/><ellipse cx="78" cy="153" rx="12" ry="6" fill="#fff" ${S}/>
-    ${limb(38, 98, 20, 114)}${limb(82, 98, 100, 114)}
+    <g class="armL">${limb(38, 98, 20, 114)}</g><g class="armR">${limb(82, 98, 100, 114)}</g>
     <rect x="35" y="82" width="50" height="52" rx="20" fill="${c.shirt}" ${S}/>
     <text x="60" y="118" font-size="20" text-anchor="middle">⭐</text>
     ${ears}
     <circle cx="60" cy="52" r="32" fill="${c.fur}" ${S}/>
     <path d="M31 40 Q60 24 89 40" fill="none" stroke="#ffd23f" stroke-width="8" stroke-linecap="round"/>
-    <circle cx="48" cy="54" r="5" fill="#333"/><circle cx="72" cy="54" r="5" fill="#333"/>
-    <circle cx="49.5" cy="52.5" r="1.8" fill="#fff"/><circle cx="73.5" cy="52.5" r="1.8" fill="#fff"/>
+    <g class="fa"><g class="eyes"><circle cx="48" cy="54" r="5" fill="#333"/><circle cx="72" cy="54" r="5" fill="#333"/>
+    <circle cx="49.5" cy="52.5" r="1.8" fill="#fff"/><circle cx="73.5" cy="52.5" r="1.8" fill="#fff"/></g>
+    <path d="M50 67 Q60 79 70 67 Z" fill="#ff6b81" ${S} stroke-linejoin="round"/></g>
+    <g class="fb"><path d="M42 56 Q48 47 54 56 M66 56 Q72 47 78 56" fill="none" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M46 65 Q60 88 74 65 Z" fill="#ff6b81" ${S} stroke-linejoin="round"/></g>
     <circle cx="38" cy="65" r="5.5" fill="#ff8fa3" opacity=".7"/><circle cx="82" cy="65" r="5.5" fill="#ff8fa3" opacity=".7"/>
     <ellipse cx="60" cy="62" rx="4" ry="3" fill="#333"/>
-    <path d="M50 67 Q60 79 70 67 Z" fill="#ff6b81" ${S} stroke-linejoin="round"/>
   </svg>`;
 }
 function makeHero(parent) {
   const h = el('hero', `<div class="in">${heroSVG(Session.me.char)}</div>`, parent);
   h.inner = h.firstChild;
   h.anim = name => { h.inner.classList.remove(name); void h.inner.offsetWidth; h.inner.classList.add(name); };
+  h.cheer = () => { h.inner.classList.add('cheer'); clearTimeout(h.ct); h.ct = setTimeout(() => h.inner.classList.remove('cheer'), 420); };
+  h.pose = (name, on) => h.inner.classList.toggle(name, on);
   return h;
 }
 
 /* ---------- Sound: tiny synth, no audio files ---------- */
 const Sound = {
   ctx: null,
-  unlock() { try { this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)(); this.ctx.resume(); } catch (e) {} },
+  unlock() {
+    try { navigator.audioSession.type = 'playback'; } catch (e) {}   // iOS 17+: play even with the ringer switch on silent
+    try { this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state !== 'running') this.ctx.resume(); } catch (e) {}
+  },
   tone(f, d = .12, type = 'square', when = 0, f2 = null, vol = .16) {
-    const c = this.ctx; if (!c) return;
+    const c = this.ctx; if (!c || this.muted || c.state !== 'running') return;
     try {
       const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + when;
       o.type = type; o.frequency.setValueAtTime(f, t);
@@ -202,30 +272,59 @@ const Sound = {
   row() { this.tone(180, .2, 'sawtooth', 0, 90, .1); },
   tick() { this.tone(520, .12, 'square'); },
   go() { this.tone(1040, .35, 'square'); },
+  bell() { [1568, 1319, 1568, 1319, 2093].forEach((f, i) => this.tone(f, .3, 'sine', i * .16, null, .25)); },
   fanfare() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => this.tone(f, i === 5 ? .6 : .16, 'square', i * .15)); },
   say(text) {
     try {
-      if (!window.speechSynthesis) return;
-      speechSynthesis.cancel();
+      if (!window.speechSynthesis || this.muted) return;
+      if (speechSynthesis.speaking) speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text); u.rate = 1.05; u.pitch = 1.5; u.lang = 'en-US';
       speechSynthesis.speak(u);
     } catch (e) {}
   },
 };
 
+/* ---------- Music: a little looping tune, scheduled a few notes ahead ---------- */
+const Music = {
+  on: true, timer: 0, step: 0, next: 0,
+  mel: [0, 2, 4, 7, 4, 2, 0, -1, 0, 4, 7, 9, 7, 4, 2, -1, 4, 7, 9, 12, 9, 7, 4, -1, 7, 4, 2, 0, 2, 4, 0, -1],
+  start() { if (this.timer || !Sound.ctx) return; this.timer = setInterval(() => this.tick(), 100); },
+  tick() {
+    const c = Sound.ctx; if (!c || !this.on || c.state !== 'running') return;
+    if (this.next < c.currentTime) this.next = c.currentTime + .05;
+    while (this.next < c.currentTime + .3) {
+      const i = this.step % 32, n = this.mel[i], w = this.next - c.currentTime;
+      if (n >= 0) Sound.tone(392 * 2 ** (n / 12), .16, 'triangle', w, null, .045);
+      if (i % 4 === 0) Sound.tone(98 * 2 ** ([0, 5, 7, 0][(i / 8 | 0) % 4] / 12), .24, 'sine', w, null, .09);
+      if (i % 2 === 1) Sound.tone(6000, .03, 'square', w, null, .01);
+      this.step++; this.next += .19;
+    }
+  },
+  toggle() { this.on = !this.on; Sound.muted = !this.on; $('#mute').textContent = this.on ? '🔊' : '🔇'; if (!this.on) try { speechSynthesis.cancel(); } catch (e) {} },
+};
+function wake() { try { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); const c = Sound.ctx; if (!c) return; try { document.hidden ? c.suspend() : c.resume(); } catch (e) {} });
+window.addEventListener('pointerdown', () => { if (Sound.ctx) Sound.unlock(); }, true);   // any touch revives audio after a call or app switch
+
+/* ---------- Medal count kept on the phone between visits ---------- */
+const Store = {
+  get best() { try { return JSON.parse(localStorage.getItem('fkg-best')) || {}; } catch (e) { return {}; } },
+  save(i, stars) { try { const b = this.best; b[i] = stars; localStorage.setItem('fkg-best', JSON.stringify(b)); } catch (e) {} },
+};
+
 /* ---------- Input: every event listens for one "action" (shake or tap) ---------- */
 const Input = {
-  handler: null, lastShake: 0, motionOn: false,
+  handler: null, lastShake: 0, motionOn: false, tilt: null, pointerX: null, pointerDown: false,
   fire(src) { if (this.handler) this.handler(src); },
   async enableMotion() {
     if (this.motionOn) return;
     try {
       if (typeof DeviceMotionEvent === 'undefined') return;
-      if (typeof DeviceMotionEvent.requestPermission === 'function') {
-        if (await DeviceMotionEvent.requestPermission() !== 'granted') return;
-      }
-      window.addEventListener('devicemotion', e => this.onMotion(e));
-      this.motionOn = true;
+      // iOS: both requests must start inside the tap; it shows a single prompt for the two.
+      const asks = [DeviceMotionEvent, window.DeviceOrientationEvent].map(E => E && typeof E.requestPermission === 'function' ? E.requestPermission() : 'granted');
+      const [m, o] = await Promise.all(asks.map(a => Promise.resolve(a).catch(() => 'denied')));
+      if (m === 'granted') { window.addEventListener('devicemotion', e => this.onMotion(e)); this.motionOn = true; }
+      if (o === 'granted') window.addEventListener('deviceorientation', e => { if (e.gamma != null) this.tilt = e.gamma; });
     } catch (e) {}
   },
   onMotion(e) {
@@ -233,12 +332,16 @@ const Input = {
     if (a && a.x != null) m = Math.hypot(a.x, a.y, a.z);
     else if (g && g.x != null) m = Math.abs(Math.hypot(g.x, g.y, g.z) - 9.81);
     const now = performance.now();
-    if (m > 11 && now - this.lastShake > 300) { this.lastShake = now; this.fire('shake'); }
+    if (m > 11 && now - this.lastShake > 260) { this.lastShake = now; this.fire('shake'); }
   },
 };
 const big = $('#big');
 const press = e => { e.preventDefault(); big.classList.add('down'); setTimeout(() => big.classList.remove('down'), 90); Input.fire('tap'); };
-$('#stage').addEventListener('pointerdown', press);
+const stageEl = $('#stage');
+const trackX = e => { Input.pointerX = e.clientX - $('#app').getBoundingClientRect().left; };
+stageEl.addEventListener('pointerdown', e => { Input.pointerDown = true; trackX(e); press(e); });
+stageEl.addEventListener('pointermove', e => { if (Input.pointerDown) trackX(e); });
+['pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, () => { Input.pointerDown = false; }));
 document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
@@ -248,7 +351,16 @@ const scene = $('#scene'), hud = $('#hud'), over = $('#over');
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
 function fx(emoji, x, y) { const f = el('fx', emoji, scene); f.style.left = (x - 30) + 'px'; f.style.top = (y - 30) + 'px'; setTimeout(() => f.remove(), 800); }
 function hudStars(n) { hud.innerHTML = '<span class="s">⭐</span>'.repeat(n); return i => { const s = hud.children[i]; if (s) s.classList.add('lit'); }; }
-const FLOOR = 230;
+function hudBar(icon, end) {
+  hud.innerHTML = `<div id="bar"><i></i><b>${icon}</b><u>${end}</u></div>`;
+  const fill = hud.querySelector('i'), mark = hud.querySelector('b');
+  return p => { fill.style.width = (p * 100) + '%'; mark.style.left = (p * 100) + '%'; };
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+let FLOOR = 230;
+function fit() { FLOOR = Math.round(Math.min(230, innerHeight * .33)); $('#app').style.setProperty('--floor', FLOOR + 'px'); }
+function shake() { scene.classList.remove('shk'); void scene.offsetWidth; scene.classList.add('shk'); }
+const isLandscape = () => matchMedia('(orientation:landscape) and (max-height:500px)').matches;
 function gymScene(props = '') {
   scene.innerHTML = '';
   const g = el('gym', `<div class="door"></div><div class="flag">🎈🚩🎈</div><div class="floor"></div>${props}`, scene);
@@ -267,32 +379,32 @@ const Burpees = {
   },
   action() {
     const now = performance.now();
-    if (this.done || now - this.last < 330) return;
+    if (this.done || now - this.last < 250) return;
     this.last = now; this.n++;
-    this.hero.anim('burpee'); Sound.jump(); this.light(this.n - 1);
+    this.hero.anim('burpee'); this.hero.cheer(); shake(); Sound.tone(260 + this.n * 45, .22, 'square', 0, 700 + this.n * 60); this.light(this.n - 1);
     this.num.textContent = this.n; this.num.classList.remove('go'); void this.num.offsetWidth; this.num.classList.add('go');
     Sound.say(String(this.n));
-    if (this.n >= this.goal) this.done = true;
+    if (this.n >= this.goal) { this.done = true; this.num.textContent = ''; }
   },
   update(dt) { if (this.n) this.t += dt; },
-  stars() { return this.t < 9 ? 3 : this.t < 16 ? 2 : 1; },
+  stars() { return this.t < 6 ? 3 : this.t < 11 ? 2 : 1; },
 };
 
 const BoxJumps = {
-  icon: '📦', say: 'Box jumps! Jump over the box!', goal: 8,
+  icon: '📦', say: 'Box jumps! Jump over the box!', goal: 6, noAuto: true,
   setup() {
     gymScene('');
     this.W = scene.clientWidth; this.hx = this.W * .27;
     this.hero = makeHero(scene);
     this.hero.style.left = (this.hx - 60) + 'px'; this.hero.style.bottom = (FLOOR - 8) + 'px';
     this.light = hudStars(this.goal);
-    this.y = 0; this.vy = 0; this.mine = false; this.count = 0; this.got = 0; this.box = null; this.gap = .6; this.done = false;
+    this.y = 0; this.vy = 0; this.mine = false; this.count = 0; this.got = 0; this.box = null; this.gap = .6; this.done = false; this.lastTap = 0;
   },
   jump(mine) { this.vy = 860; this.mine = mine; mine ? Sound.jump() : Sound.boing(); },
   onGround() { return this.vy === 0; },
-  action() { if (!this.done && this.onGround()) this.jump(true); },
+  action() { this.lastTap = performance.now(); if (!this.done && this.onGround()) { this.jump(true); this.hero.cheer(); } },
   update(dt) {
-    const speed = this.W / 2.1;
+    const speed = this.W / (2.0 - .07 * this.count);
     if (!this.box) {
       this.gap -= dt;
       if (this.gap <= 0 && this.count < this.goal) {
@@ -306,28 +418,30 @@ const BoxJumps = {
     if (b) {
       b.x -= speed * dt; b.el.style.transform = `translateX(${b.x}px)`;
       const edge = b.x - this.hx, centre = b.x + 38 - this.hx;
-      if (edge > 0 && edge < 80 && this.onGround() && this.y === 0) this.jump(false);   // friendly assist: nobody ever trips
+      if (edge > 0 && edge < 50 && this.onGround() && this.y === 0) this.jump(false);   // friendly assist: nobody ever trips
       if (Math.abs(centre) < 58) ground = b.h;
       if (!b.passed && centre <= 0) {
         b.passed = true; this.count++;
-        if (this.mine && this.y > 10) { this.got++; Sound.star(); fx('⭐', this.hx, scene.clientHeight - FLOOR - this.y - 150); }
+        const top = scene.clientHeight - FLOOR - this.y - 150;
+        if ((this.mine && this.y > 10) || performance.now() - this.lastTap < 900) { this.got++; Sound.star(); fx('⭐', this.hx, top); }
+        else fx('👍', this.hx, top);
         this.light(this.count - 1);
       }
-      if (b.x < -90) { b.el.remove(); this.box = null; this.gap = .35 + Math.random() * .5; if (this.count >= this.goal) this.done = true; }
+      if (b.x < -90) { b.el.remove(); this.box = null; this.gap = .25 + Math.random() * .35; if (this.count >= this.goal) this.done = true; }
     }
     if (this.vy !== 0 || this.y > ground) {
       this.vy -= 2400 * dt; this.y += this.vy * dt;
-      if (this.y <= ground && this.vy <= 0) { this.y = ground; this.vy = 0; }
+      if (this.y <= ground && this.vy <= 0) { this.y = ground; this.vy = 0; shake(); Sound.tone(90, .12, 'sine', 0, 50, .3); }
     }
     if (this.y < ground) this.y = ground;
     const stretch = this.vy > 0 ? 'scale(.92,1.1)' : this.vy < 0 ? 'scale(1.06,.95)' : '';
     this.hero.style.transform = `translateY(${-this.y}px) ${stretch}`;
   },
-  stars() { return this.got >= 6 ? 3 : this.got >= 3 ? 2 : 1; },
+  stars() { return this.got >= 5 ? 3 : this.got >= 2 ? 2 : 1; },
 };
 
 const Rowing = {
-  icon: '🚣', say: 'Row the boat! Row, row, row!', len: 2600,
+  icon: '🛶', say: 'Row the boat! Row, row, row!', len: 2600,
   setup() {
     scene.innerHTML = '';
     const r = el('river', '<div class="sun">🌞</div>', scene);
@@ -347,15 +461,14 @@ const Rowing = {
     this.boat.style.left = this.hx + 'px'; this.boat.style.top = Math.round(H * .56) + 'px';
     this.hero = makeHero(this.boat); this.boat.insertBefore(this.hero, this.boat.firstChild);
     this.oar = this.boat.querySelector('.oar');
-    hud.innerHTML = '<div id="bar"><i></i><b>🚣</b><u>🏁</u></div>';
-    this.fill = hud.querySelector('i'); this.mark = hud.querySelector('b');
+    this.bar = hudBar('🚣', '🏁');
     this.p = 0; this.v = 0; this.dp = 0; this.t = 0; this.started = false; this.done = false; this.side = 1; this.last = 0; this.bobT = 0;
   },
   action() {
     const now = performance.now();
     if (this.done || now - this.last < 160) return;
     this.last = now; this.started = true;
-    this.v = Math.min(this.v + .05, .16); Sound.row();
+    this.v = Math.min(this.v + .05, .16); Sound.row(); this.hero.cheer();
     this.side = -this.side; this.oar.style.transform = `rotate(${this.side > 0 ? 28 : -34}deg)`;
     fx('💦', this.hx + 40, scene.clientHeight * .56 + 90);
   },
@@ -371,32 +484,171 @@ const Rowing = {
     for (const t of this.things) t.d.style.transform = `translateX(${Math.round(t.wx - off + this.hx)}px)`;
     this.waves.style.backgroundPositionX = (-off) + 'px';
     this.boat.style.transform = `translateY(${Math.sin(this.bobT * 4) * 5}px) rotate(${Math.sin(this.bobT * 3) * 2}deg)`;
-    this.fill.style.width = (this.p * 100) + '%'; this.mark.style.left = (this.p * 100) + '%';
+    this.bar(this.p);
     if (this.p >= 1) this.done = true;
   },
-  stars() { return this.t < 13 ? 3 : this.t < 24 ? 2 : 1; },
+  stars() { return this.t < 10 ? 3 : this.t < 18 ? 2 : 1; },
 };
 
-const EVENTS = [Burpees, BoxJumps, Rowing];
+const WallBalls = {
+  icon: '🎯', say: 'Wall balls! Throw the ball at the target!', goal: 8,
+  setup() {
+    gymScene();
+    this.W = scene.clientWidth; this.H = scene.clientHeight;
+    this.target = el('target', '🎯', scene);
+    this.hero = makeHero(scene);
+    this.hero.style.left = 'calc(50% - 60px)'; this.hero.style.bottom = (FLOOR - 40) + 'px';
+    this.ball = el('ball', '', scene);
+    this.hy = this.H - (FLOOR - 40) - 178;
+    this.light = hudStars(this.goal); this.n = 0; this.t = 0; this.tt = 0; this.bt = 0; this.state = 'held'; this.done = false; this.perf = 0; this.tx = this.W / 2; this.sweet = false;
+  },
+  action() {
+    if (this.done || this.state !== 'held') return;
+    this.state = 'up'; this.bt = 0; this.hero.anim('throw'); Sound.tone(200, .2, 'sawtooth', 0, 800, .1);
+    this.sweet = Math.abs(this.tx - this.W / 2) < this.W * .09;
+  },
+  update(dt) {
+    if (this.n || this.state !== 'held') this.t += dt;
+    this.tt += dt;
+    const mid = this.W / 2, tx = mid + Math.sin(this.tt * 1.3) * this.W * .26, ty = this.H * .22;
+    this.tx = tx; const near = Math.abs(tx - mid) < this.W * .09;
+    this.target.style.transform = `translate(${tx - 45}px,${ty - 45}px) scale(${near ? 1.3 : 1})`;
+    this.hero.pose('up', this.state === 'held');
+    let bx = mid, by = this.hy;
+    if (this.state === 'up') {
+      this.bt += dt / .42; const k = Math.min(1, this.bt), e = 1 - (1 - k) * (1 - k);
+      bx = mid + (tx - mid) * k; by = this.hy + (ty - this.hy) * e;
+      if (k >= 1) {
+        this.state = 'down'; this.bt = 0; this.fromX = tx; this.n++;
+        this.light(this.n - 1); Sound.star(); shake(); this.hero.cheer();
+        if (this.sweet) { this.perf++; fx('🌟', tx, ty); Sound.tone(1760, .25, 'triangle', .12, null, .2); Sound.say('Perfect!'); }
+        else { fx('💥', tx, ty); Sound.say(String(this.n)); }
+      }
+    } else if (this.state === 'down') {
+      this.bt += dt / .5; const k = Math.min(1, this.bt);
+      bx = this.fromX + (mid - this.fromX) * k; by = ty + (this.hy - ty) * k * k;
+      if (k >= 1) { if (this.n >= this.goal) this.done = true; else this.state = 'held'; }
+    }
+    this.ball.style.transform = `translate(${bx - 28}px,${by - 28}px) rotate(${this.state === 'held' ? 0 : this.tt * 300}deg)`;
+  },
+  stars() { return this.perf >= 4 ? 3 : this.perf >= 2 ? 2 : 1; },
+};
+
+const RopeClimb = {
+  icon: '🔔', say: 'Rope climb! Climb up and ring the bell!', steps: 14, world: 1700,
+  setup() {
+    scene.innerHTML = '';
+    this.wall = el('gym tall', '', scene);
+    this.H = scene.clientHeight;
+    this.feet = this.H - FLOOR + 30;
+    this.rope = el('rope', '', this.wall);
+    this.things = [];
+    const add = (emoji, wy, x, size) => { const d = el('w', emoji, this.wall); d.style.left = x; if (size) d.style.fontSize = size; this.things.push({ d, wy }); return d; };
+    ['🪟', '🖼️', '🕐', '🪟', '🎈', '🐦', '☁️', '🌈'].forEach((e, i) => add(e, 330 + i * 185, i % 2 ? '70%' : '6%'));
+    this.bell = add('🔔', this.world + 300, 'calc(50% - 60px)', '120px');
+    this.floor = el('floor', '', this.wall);
+    this.hero = makeHero(scene);
+    this.hero.style.left = 'calc(50% - 60px)'; this.hero.style.bottom = (FLOOR - 30) + 'px';
+    this.bar = hudBar('🧗', '🔔'); this.hero.pose('up', true);
+    this.p = 0; this.tp = 0; this.n = 0; this.t = 0; this.last = 0; this.rung = 0; this.done = false;
+  },
+  action() {
+    const now = performance.now();
+    if (this.tp >= 1 || now - this.last < 200) return;
+    this.last = now; this.n++; this.tp = Math.min(1, this.n / this.steps);
+    this.hero.anim('climb'); this.hero.cheer(); Sound.tone(260 * 2 ** (this.n / 12), .14, 'square');
+    if (this.tp >= 1) { Sound.bell(); this.bell.style.animation = 'wiggle .2s 6'; shake(); }
+  },
+  update(dt) {
+    if (this.n) this.t += dt;
+    this.p += (this.tp - this.p) * Math.min(1, dt * 8);
+    const off = this.p * this.world;
+    for (const t of this.things) t.d.style.transform = `translateY(${Math.round(this.feet - t.wy + off)}px)`;
+    this.floor.style.transform = `translateY(${off}px)`;
+    this.wall.style.backgroundPositionY = off + 'px';
+    this.rope.style.top = Math.max(0, this.feet - (this.world + 300) + off + 100) + 'px';
+    this.bar(this.p);
+    if (this.tp >= 1) { this.rung += dt; if (this.rung > 1) this.done = true; }
+  },
+  stars() { return this.t < 7 ? 3 : this.t < 13 ? 2 : 1; },
+};
+
+const FOODS = ['🍎', '🍌', '🥕', '🥦', '🍓', '🍊', '🍇', '🥑', '💧'];
+const SnackCatch = {
+  icon: '🍎', say: 'Snack time! Tilt the phone to catch the yummy food!', sayTouch: 'Snack time! Slide your finger to catch the yummy food!', goal: 10, noBtn: true, noAuto: true,
+  how: '<span>📱</span><em>↔️</em>', howTouch: '<em>👆</em><span>↔️</span>',
+  setup() {
+    scene.innerHTML = '';
+    el('park', '<div class="sun">🌞</div><div class="floor grass"></div>', scene);
+    this.W = scene.clientWidth; this.H = scene.clientHeight;
+    this.hero = makeHero(scene);
+    this.hero.style.left = '-60px'; this.hero.style.bottom = (FLOOR - 60) + 'px';
+    el('basket', '🧺', this.hero);
+    this.catchY = this.H - (FLOOR - 60) - 200;
+    this.x = this.W / 2; this.items = []; this.spawn = .4; this.n = 0; this.t = 0; this.done = false;
+    this.light = hudStars(this.goal); Input.pointerX = null; this.miss = 0; this.idle = 0; this.lastTilt = Input.tilt || 0;
+    this.hero.pose('up', true);
+  },
+  action() {},
+  update(dt) {
+    this.t += dt;
+    const moving = Input.pointerDown || (Input.tilt != null && Math.abs(Input.tilt - this.lastTilt) > 2);
+    if (moving) { this.idle = 0; this.lastTilt = Input.tilt || 0; } else this.idle += dt;
+    const magnet = this.idle > 4 ? 1.8 : .2;                    // if nobody is steering, the snacks come to you
+    if (Input.pointerDown && Input.pointerX != null) this.x += (Input.pointerX - this.x) * Math.min(1, dt * 12);
+    else if (Input.tilt != null) this.x += clamp(Input.tilt / 22, -1, 1) * this.W * 1.4 * dt;
+    else if (Input.pointerX != null) this.x += (Input.pointerX - this.x) * Math.min(1, dt * 12);
+    this.x = clamp(this.x, 50, this.W - 50);
+    this.hero.style.transform = `translateX(${this.x}px)`;
+    this.spawn -= dt;
+    if (this.spawn <= 0 && !this.done) {
+      this.spawn = .85;
+      const d = el('food', FOODS[Math.random() * FOODS.length | 0], scene);
+      this.items.push({ d, x: 40 + Math.random() * (this.W - 80), y: -70 });
+    }
+    for (const it of this.items) {
+      it.y += this.H / 3.4 * dt;
+      it.x += (this.x - it.x) * magnet * dt;
+      it.d.style.transform = `translate(${it.x - 32}px,${it.y}px)`;
+      if (it.y > this.catchY - 40 && it.y < this.catchY + 50 && Math.abs(it.x - this.x) < 56) {
+        it.dead = true; this.n++; this.light(this.n - 1); Sound.star(); fx('😋', it.x, this.catchY); this.hero.cheer(); this.hero.anim('throw');
+        if (this.n >= this.goal) this.done = true;
+      } else if (it.y > this.H - FLOOR) { it.dead = true; this.miss++; }
+      if (it.dead) it.d.remove();
+    }
+    this.items = this.items.filter(i => !i.dead);
+  },
+  stars() { return this.miss <= 2 ? 3 : this.miss <= 5 ? 2 : 1; },
+};
+
+const EVENTS = [Burpees, BoxJumps, Rowing, WallBalls, RopeClimb, SnackCatch];
 
 /* ---------- Game flow ---------- */
-let raf = 0;
+let raf = 0, runId = 0;
 async function runEvent(i) {
-  const ev = EVENTS[i];
+  const ev = EVENTS[i], id = ++runId;
   show('stage'); cancelAnimationFrame(raf); Input.handler = null;
-  ev.setup(); ev.update(0);
+  $('#ctl').style.display = ev.noBtn ? 'none' : '';
+  fit(); ev.setup(); ev.update(0);
+  const seen = !!Session.me.results[i], touch = !Input.motionOn;
   over.className = 'on';
-  over.innerHTML = `<div class="icon">${ev.icon}</div><div class="how"><span>📱</span><em>👆</em></div>`;
-  Sound.say(ev.say);
-  await wait(2200);
-  for (const n of [3, 2, 1]) { over.innerHTML = `<div class="cnt">${n}</div>`; Sound.tick(); await wait(650); }
-  over.innerHTML = '<div class="cnt">GO!</div>'; Sound.go(); await wait(450);
+  const say = touch && ev.sayTouch || ev.say;
+  over.innerHTML = `<div class="icon">${ev.icon}</div><div class="how">${touch ? (ev.howTouch || '<em>👆</em>') : (ev.how || '<span>📱</span><em>👆</em>')}</div>`;
+  Sound.say(say);
+  await wait(seen ? 900 : 2200); if (id !== runId) return;
+  for (const n of [3, 2, 1]) { over.innerHTML = `<div class="cnt">${n}</div>`; Sound.tick(); await wait(seen ? 450 : 650); if (id !== runId) return; }
+  over.innerHTML = '<div class="cnt">GO!</div>'; Sound.go(); await wait(450); if (id !== runId) return;
   over.className = '';
-  Input.handler = src => ev.action(src);
+  let lastAct = performance.now(), nagged = false, autoT = 0;
+  Input.handler = src => { lastAct = performance.now(); nagged = false; ev.action(src); };
   let prev = performance.now();
   await new Promise(resolve => {
     const loop = now => {
       const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+      if (isLandscape()) { lastAct = now; raf = requestAnimationFrame(loop); return; }
+      const idle = (now - lastAct) / 1000;                       // nobody gets stuck: remind, then lend a hand
+      if (idle > 6 && !nagged) { nagged = true; Sound.say(say); }
+      if (idle > 11 && !ev.noAuto) { autoT += dt; if (autoT > 1.3) { autoT = 0; ev.action('auto'); } }
       ev.update(dt);
       if (ev.done) return resolve();
       raf = requestAnimationFrame(loop);
@@ -405,20 +657,38 @@ async function runEvent(i) {
   });
   Input.handler = null;
   const stars = ev.stars();
-  Session.me.results[i] = { icon: ev.icon, stars };
+  if (id !== runId) return;
+  const res = Session.me.results, wasAll = EVENTS.every((_, k) => res[k]), old = res[i] ? res[i].stars : 0;
+  res[i] = { stars: Math.max(old, stars) }; Store.save(i, res[i].stars);
   if (ev.hero) ev.hero.anim('dance');
-  Sound.fanfare(); Sound.say(['Great job!', 'Awesome!', 'You did it!'][i]);
-  over.className = 'on';
+  Sound.fanfare(); Sound.say(stars > old && old ? 'New best!' : ['Great job!', 'Awesome!', 'You did it!', 'Super strong!', 'Wow!', 'Yummy!'][i]);
+  over.className = 'on res';
   over.innerHTML = `<div class="icon">🏅</div><div class="stars">${Array.from({ length: stars }, (_, k) => `<span style="animation-delay:${.3 + k * .25}s">⭐</span>`).join('')}</div>`;
-  await wait(2600);
-  over.className = '';
-  if (i + 1 < EVENTS.length) runEvent(i + 1); else medals();
+  await wait(2600); if (id !== runId) return;
+  if (!wasAll && EVENTS.every((_, k) => res[k])) medals(); else menu();
+}
+
+function menu() {
+  runId++; cancelAnimationFrame(raf); Input.handler = null; over.className = '';
+  const me = Session.me, res = me.results, id = runId;
+  show('menu');
+  $('#mhero').innerHTML = `<div class="in dance">${heroSVG(me.char)}</div>`;
+  $('#total').textContent = '⭐ ' + EVENTS.reduce((n, _, i) => n + (res[i] ? res[i].stars : 0), 0) + '/' + EVENTS.length * 3;
+  $('#trophy').style.display = EVENTS.every((_, i) => res[i]) ? '' : 'none';
+  const next = EVENTS.findIndex((_, i) => !res[i]);
+  $('#grid').innerHTML = EVENTS.map((ev, i) => `<div class="tile ${res[i] ? 'done' : ''} ${i === next ? 'next' : ''}" data-i="${i}">${ev.icon}${res[i] ? `<span class="badge">🥇</span><span class="st">${'⭐'.repeat(res[i].stars)}</span>` : ''}</div>`).join('');
+  if (!res.some(Boolean)) Sound.say('Pick a game!');
+  // shaking on the menu starts the next game, so a non-reader never has to navigate
+  setTimeout(() => { if (id === runId) Input.handler = src => { if (src === 'shake') runEvent(next >= 0 ? next : Math.random() * EVENTS.length | 0); }; }, 1800);
 }
 
 function medals() {
   show('medals');
   $('#champ').innerHTML = `<div class="in dance">${heroSVG(Session.me.char)}</div>`;
-  $('#mrow').innerHTML = Session.me.results.map((r, k) => `<div class="m" style="animation-delay:${.4 + k * .3}s">🥇<small>${r.icon}</small><small>${'⭐'.repeat(r.stars)}</small></div>`).join('');
+  runId++; Input.handler = null;
+  $('#mrow').innerHTML = EVENTS.map((ev, k) => { const r = Session.me.results[k] || { stars: 1 }; return `<div class="m" style="animation-delay:${.4 + k * .3}s">🥇<small>${ev.icon}</small><small>${'⭐'.repeat(r.stars)}</small></div>`; }).join('');
+  const again = $('#again'); again.style.visibility = 'hidden';            // so happy mashing can't skip the party
+  setTimeout(() => { again.style.visibility = ''; again.style.animation = 'pop .4s'; }, 3500);
   document.querySelectorAll('.conf').forEach(c => c.remove());
   const cols = ['#ffd23f', '#ff5a5f', '#34c36b', '#2f9bff', '#fff', '#ff7ac8'];
   for (let k = 0; k < 46; k++) {
@@ -427,7 +697,7 @@ function medals() {
     c.style.animationDuration = (2.2 + Math.random() * 2.5) + 's'; c.style.animationDelay = (-Math.random() * 4) + 's';
   }
   Sound.fanfare(); setTimeout(() => Sound.fanfare(), 1100);
-  Sound.say('Hooray! You are a champion!');
+  Sound.say('Hooray! You are a champion! When you win, we all win!');
 }
 
 function pickScreen() {
@@ -439,17 +709,34 @@ function pickScreen() {
 $('#crew').innerHTML = Object.keys(CHARS).map(k => `<div>${heroSVG(k)}</div>`).join('');
 $('#chars').innerHTML = Object.keys(CHARS).map(k => `<div class="c" data-k="${k}">${heroSVG(k)}</div>`).join('');
 $('#play').addEventListener('click', async () => {
-  Sound.unlock(); Sound.tick();
+  Sound.unlock(); Sound.tick(); Music.start();
+  try { speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); } catch (e) {}   // prime iOS speech inside the tap
   await Input.enableMotion();          // must run inside a tap on iOS
-  try { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {}
+  wake();
   pickScreen();
 });
 $('#chars').addEventListener('click', e => {
   const c = e.target.closest('.c'); if (!c) return;
-  Session.me.char = c.dataset.k; Session.me.results = [];
-  Sound.star(); runEvent(0);
+  Session.me.char = c.dataset.k; try { localStorage.setItem('fkg-char', c.dataset.k); } catch (e) {}
+  Sound.star(); menu();
 });
-$('#again').addEventListener('click', () => { Sound.unlock(); pickScreen(); });
+$('#again').addEventListener('click', () => { Sound.unlock(); menu(); });
+$('#trophy').addEventListener('click', () => medals());
+$('#mhero').addEventListener('click', () => pickScreen());
+$('#grid').addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) { Sound.star(); runEvent(+t.dataset.i); } });
+// Corner buttons need a short hold, so little fingers can't quit or mute by accident.
+function hold(btn, fn, ms = 550) {
+  let t = 0; const stop = () => { clearTimeout(t); btn.classList.remove('holding'); };
+  btn.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); btn.classList.add('holding'); t = setTimeout(() => { stop(); fn(); }, ms); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(k => btn.addEventListener(k, stop));
+}
+hold($('#home'), () => { try { speechSynthesis.cancel(); } catch (e) {} menu(); });
+hold($('#mute'), () => { Sound.unlock(); Music.toggle(); });
+// Every touch makes a sparkle.
+$('#app').addEventListener('pointerdown', e => { const d = el('spark', '✨', document.body); d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px'; setTimeout(() => d.remove(), 500); }, true);
+// Stars earned on this phone are remembered.
+{ const b = Store.best; EVENTS.forEach((_, i) => { if (b[i]) Session.me.results[i] = { stars: b[i] }; }); try { const k = localStorage.getItem('fkg-char'); if (CHARS[k]) Session.me.char = k; } catch (e) {} }
+fit(); addEventListener('resize', fit);
 </script>
 </body>
 </html>
