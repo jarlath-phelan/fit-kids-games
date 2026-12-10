@@ -355,7 +355,7 @@ svg.ic{display:block;overflow:visible}
 </head>
 <body>
 <div id="app"></div>
-<script src="voice.js?v=10" async></script>
+<script src="voice.js?v=11" async></script>
 <script>
 'use strict';
 /* ==========================================================================
@@ -544,9 +544,9 @@ const CAST = {
   bear: { animal: 'bear', name: 'Bruno', hello: "I'm Bruno! I love to lift!", fur: '#c98d5a', shade: '#a9713f', inner: '#f3d2b0', shirt: '#2f9bff', shorts: '#1b6ac0', voice: 230 },
   cat: { animal: 'cat', name: 'Kiki', hello: "I'm Kiki! I love to stretch!", fur: '#ffb13d', shade: '#e39226', inner: '#fff0d0', shirt: '#a35cf7', shorts: '#7a37c9', voice: 420 },
   vince: { name: 'Vince', hero: 1, fur: '#f6c8ac', hair: '#2b2320', style: 'curly', eyes: '#3f8f9a', broad: 1, shirt: '#2f9bff', shorts: '#27305a', band: '#ff5a5f', star: 1, voice: 200 },
-  // Coach Rob owns the gym: the big boss. Bigger and broader than everyone, dark track suit with gold trim and a gold star.
+  // Coach Rob owns the gym. Bigger and broader than everyone; always in shorts and a black rock T-shirt (he loves heavy metal).
   rob: { name: 'Coach Rob', fur: '#f5cdae', hair: '#77777f', style: 'short', recede: 1, glasses: '#8fa3b8', voice: 210,
-    boss: 1, scale: 1.13, broad: 1.5, limb: 1.25, shirt: '#2e3a66', shorts: '#232c50', pants: '#232c50', sleeves: 1, shoe: '#ffcb3d' },
+    boss: 1, scale: 1.13, broad: 1.5, limb: 1.25, shirt: '#2a2a33', shorts: '#4b5166', shoe: '#e94b4b' },
   chris: { name: 'Coach Chris', fur: '#d9a273', hair: '#1d1a1a', style: 'spiky', beard: 'goatee', beardCol: '#1d1a1a', voice: 200 },
   jacki: { name: 'Coach Jacki', fur: '#f3c4a6', hair: '#c9a66b', style: 'back', glasses: '#8fa3b8', voice: 340 },
   denise: { name: 'Coach Denise', fur: '#eab890', hair: '#ecd08a', style: 'bun', hoops: 1, shirt: '#27b36a', trim: '#ff5fa2', voice: 360 },
@@ -555,7 +555,7 @@ const CAST = {
   juan: { name: 'Coach Juan', fur: '#8f5d3f', hair: '#2a1f1a', style: 'bald', beard: 'stubble', beardCol: '#5a3a28', voice: 180 },
   emma: { name: 'Coach Emma', fur: '#f8d3bb', hair: '#d99a55', style: 'back', eyes: '#3a6fb0', voice: 370 },
   jen: { name: 'Coach Jen', fur: '#dba77c', hair: '#221b18', style: 'back', part: 1, hoops: 1, shirt: '#8c9474', voice: 330 },
-  justin: { name: 'Coach Justin', fur: '#f3c7a8', hair: '#6b4a2e', style: 'cap', beard: 'full', moustache: 1, beardCol: '#b4673a', voice: 220 },
+  justin: { name: 'Coach Justin', fur: '#f3c7a8', hair: '#6b4a2e', style: 'short', beard: 'goatee', bigGoatee: 1, beardCol: '#b4673a', voice: 220 },
 };
 const KIDS = ['bunny', 'bear', 'cat'], HERO = 'vince';
 const COACHES = ['rob', 'chris', 'jacki', 'denise', 'richard', 'tricia', 'juan', 'emma', 'jen', 'justin'];
@@ -668,7 +668,8 @@ const Rig = {
     let beard = '';
     if (c.beard === 'stubble') beard = `<path d="M-25 -116 Q-24 -92 0 -91 Q24 -92 25 -116 Q16 -102 0 -102 Q-16 -102 -25 -116Z" fill="${bc}" opacity=".45"/>`;
     if (c.beard === 'full') beard = `<path d="M-27 -120 Q-27 -90 0 -89 Q27 -90 27 -120 Q20 -106 11 -112 Q0 -118 -11 -112 Q-20 -106 -27 -120Z" fill="${bc}" ${O}/>`;
-    if (c.beard === 'goatee') beard = `<path d="M-9 -104 Q0 -90 9 -104 Q0 -99 -9 -104Z" fill="${bc}" ${O}/><path d="M-12 -110 Q0 -116 12 -110" fill="none" stroke="${bc}" stroke-width="3.5" stroke-linecap="round"/>`;
+    if (c.beard === 'goatee' && c.bigGoatee) beard = `<path d="M-12 -106 Q-11 -88 0 -86 Q11 -88 12 -106 Q0 -99 -12 -106Z" fill="${bc}" ${O}/><path d="M-13 -111 Q0 -118 13 -111" fill="none" stroke="${bc}" stroke-width="4.5" stroke-linecap="round"/>`;
+    else if (c.beard === 'goatee') beard = `<path d="M-9 -104 Q0 -90 9 -104 Q0 -99 -9 -104Z" fill="${bc}" ${O}/><path d="M-12 -110 Q0 -116 12 -110" fill="none" stroke="${bc}" stroke-width="3.5" stroke-linecap="round"/>`;
     if (c.moustache) beard += `<path d="M-15 -109 Q-8 -117 0 -112 Q8 -117 15 -109 Q8 -108 0 -109 Q-8 -108 -15 -109Z" fill="${bc}" ${O}/>`;
     const eyeCol = c.eyes || INK, F = `stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
     const eyes = `<g class="eyes"><ellipse cx="-11" cy="-124" rx="4.6" ry="5.6" fill="${eyeCol}"/><ellipse cx="11" cy="-124" rx="4.6" ry="5.6" fill="${eyeCol}"/><circle cx="-9.4" cy="-126.2" r="1.9" fill="#fff"/><circle cx="12.6" cy="-126.2" r="1.9" fill="#fff"/></g>`;
@@ -682,11 +683,11 @@ const Rig = {
     const glasses = c.glasses ? `<g fill="rgba(255,255,255,.3)" stroke="${c.glasses}" stroke-width="2.6"><rect x="-22" y="-132" width="18" height="14" rx="4.5"/><rect x="4" y="-132" width="18" height="14" rx="4.5"/><path d="M-4 -126 h8" fill="none"/></g>` : '';
     const nose = c.animal ? `<ellipse cx="0" cy="-114" rx="4" ry="3" fill="${INK}"/>` : `<path d="M-2 -116 Q0 -112 3 -115" fill="none" stroke="#7a3550" stroke-width="2" stroke-linecap="round" opacity=".5"/>`;
     const starAt = (x, y, r) => `<path d="${Icon.starD(x, y, r, r * .48)}" fill="${GOLD}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;
-    const emblem = c.boss ? starAt(X(11), -82, 8.5) : (c.animal || c.star) ? starAt(0, -72.5, 11.5) : `<path d="M-8 -80 h16 M-11 -84 v8 M11 -84 v8" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".92"/>`;
+    const emblem = c.boss ? `<path d="M4 -96 L-9 -74 H-1 L-5 -58 L10 -80 H2 Z" fill="${GOLD}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>` : (c.animal || c.star) ? starAt(0, -72.5, 11.5) : `<path d="M-8 -80 h16 M-11 -84 v8 M11 -84 v8" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".92"/>`;
     const band = (c.animal || c.band) ? `<path d="M-28 -136 Q0 -150 28 -136" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M-28 -136 Q0 -150 28 -136" fill="none" stroke="${c.band || '#ffd23f'}" stroke-width="6.5" stroke-linecap="round"/><path d="M-20 -141.5 Q-8 -146 4 -146" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".4"/>` : '';
     const body = `M${X(-22)} -98 Q${X(-24)} -44 ${X(-13)} -42 L${X(13)} -42 Q${X(24)} -44 ${X(22)} -98 Q0 -106 ${X(-22)} -98Z`;
     const outfit = c.boss
-      ? `<path d="M0 -101 V-57" stroke="${GOLD}" stroke-width="2.6"/><path d="M-10 -101 L0 -88 L10 -101" fill="#fff" ${O} stroke-width="2.4"/>`
+      ? `<path d="M${X(-21.5)} -95 v10 M${X(21.5)} -95 v10" stroke="#000" stroke-width="2" opacity=".25"/>`
       : human ? `<path d="M${X(-21.5)} -95 v10 M${X(21.5)} -95 v10" stroke="${INK}" stroke-width="2" opacity=".2"/>` : '';
     const el = document.createElement('div'); el.className = 'rig' + (opts.cls ? ' ' + opts.cls : '');
     el.innerHTML = `<svg viewBox="-80 -200 160 215" xmlns="http://www.w3.org/2000/svg"><g ${K !== 1 ? `transform="scale(${K})"` : ''}>
@@ -695,7 +696,7 @@ const Rig = {
         <g class="legs">${lL[0]}${lL[1]}${lR[0]}${lR[1]}</g>
         <g class="torso">${tail}
           <path d="${body}" fill="${shirt}" ${O}/>
-          ${c.boss ? `<path d="M${X(-19.6)} -55 Q0 -50.5 ${X(19.6)} -55" fill="none" stroke="${shorts}" stroke-width="5" stroke-linecap="round"/>` : `<path d="M${X(-22.6)} -62 Q${X(-22)} -44 ${X(-13)} -42 L${X(13)} -42 Q${X(22)} -44 ${X(22.6)} -62Z" fill="${shorts}" ${O}/>`}
+          ${c.pants ? `<path d="M${X(-19.6)} -55 Q0 -50.5 ${X(19.6)} -55" fill="none" stroke="${shorts}" stroke-width="5" stroke-linecap="round"/>` : `<path d="M${X(-22.6)} -62 Q${X(-22)} -44 ${X(-13)} -42 L${X(13)} -42 Q${X(22)} -44 ${X(22.6)} -62Z" fill="${shorts}" ${O}/>`}
           <path d="${body}" fill="url(#rgBody)"/>${outfit}
           ${c.trim ? `<path d="M${X(-19.5)} -97.5 Q0 -90 ${X(19.5)} -97.5" fill="none" stroke="${c.trim}" stroke-width="4"/>` : ''}${emblem}
           ${c.whistle ? `<path d="M-15 -99 Q0 -62 15 -99" fill="none" stroke="#ff7b7b" stroke-width="3.5" stroke-linecap="round"/><g transform="translate(0,-66)"><rect x="-11" y="-6" width="17" height="11" rx="3" fill="${GOLD}" ${O}/><circle cx="8" cy="1" r="8.5" fill="${GOLD}" ${O}/><circle cx="8" cy="1" r="3" fill="#fff3a6"/></g>` : ''}
@@ -1089,8 +1090,8 @@ function paint(a) {                              // everything that depends on h
 }
 
 Game.register({
-  id: 'balloon', title: 'Balloon Breaths', coach: 'denise', emoji: '🎈', color: ['#ff9e6d', '#8f5cf7'], goal: 6, hint: 'hold', button: '🎈', music: 'calm', quietCount: true, autoEvery: 2.45, tapAnywhere: true,
-  lines: { you: "Now you. One big, slow breath.", intro: "Shh, quiet time. I'm Coach Denise. Breathe in slowly, and fill the balloon.", how: 'Hold the button and breathe in!', done: 'I feel so calm. Do you?', cheers: ['Breathe in, and out.', 'Nice and slow.'] },
+  id: 'balloon', title: 'Balloon Breaths', coach: 'jen', emoji: '🎈', color: ['#ff9e6d', '#8f5cf7'], goal: 6, hint: 'hold', button: '🎈', music: 'calm', quietCount: true, autoEvery: 2.45, tapAnywhere: true,
+  lines: { you: "Now you. One big, slow breath.", intro: "Shh, quiet time. I'm Coach Jen. Breathe in slowly, and fill the balloon.", how: 'Hold the button and breathe in!', done: 'I feel so calm. Do you?', cheers: ['Breathe in, and out.', 'Nice and slow.'] },
   /** Pictogram: a hot-air balloon with its little basket. */
   icon(s) { const d = typeof s === 'number' ? s + 'px' : '1em'; return `<svg viewBox="0 0 48 48" width="${d}" height="${d}" style="display:block;overflow:visible"><path d="M19 33 L20.5 38 M29 33 L27.5 38" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/><path d="M24 3 C34 3 40 10 40 18 C40 26 32 30 29 34 H19 C16 30 8 26 8 18 C8 10 14 3 24 3Z" fill="#ff7a7a" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 4.5 C19 10 18.5 26 21.5 33 H26.5 C29.5 26 29 10 24 4.5Z" fill="#fff"/><path d="M24 3 C34 3 40 10 40 18 C40 26 32 30 29 34 H19 C16 30 8 26 8 18 C8 10 14 3 24 3Z" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><rect x="18.5" y="38" width="11" height="7.5" rx="2.5" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/></svg>`; },
   demo(rig) { rig.seq([[{ armL: [152, -12], armR: [152, -12], sx: 1.07, sy: 1.04, lift: 6, head: -7 }, 1500, 'io'], [{ armL: [14, 8], armR: [14, 8], sx: 1, sy: 1, lift: 0, head: 4 }, 1500, 'io']], true); },
@@ -1738,8 +1739,8 @@ function groundRing(x, y, col, big) {
 }
 
 Game.register({
-  id: 'jumprope', title: 'Jump Rope', coach: 'jen', emoji: '🪢', color: ['#ff8ec7', '#a35cf7'], goal: 10, hint: 'shake', button: '🦘', autoEvery: 1.1,
-  lines: { you: "Now you! Hop, hop, hop!", intro: "Yay, it's Vince! I'm Coach Jen. Hop over the rope with me!", how: 'Shake the phone, or tap to hop!', done: 'So bouncy! Thanks for helping Vince!', cheers: ['Hop, hop, hop!', 'So bouncy!'] },
+  id: 'jumprope', title: 'Jump Rope', coach: 'denise', emoji: '🪢', color: ['#ff8ec7', '#a35cf7'], goal: 10, hint: 'shake', button: '🦘', autoEvery: 1.1,
+  lines: { you: "Now you! Hop, hop, hop!", intro: "Yay, it's Vince! I'm Coach Denise. Hop over the rope with me!", how: 'Shake the phone, or tap to hop!', done: 'So bouncy! Thanks for helping Vince!', cheers: ['Hop, hop, hop!', 'So bouncy!'] },
   /** Pictogram: a skipping rope with two handles. */
   icon(s) {
     const z = s || '100%';
@@ -3397,10 +3398,10 @@ function highFive() {
 }
 
 Game.register({
-  id: 'rob', title: 'The Boss Workout', coach: 'rob', color: ['#ffdb7a', '#f5a623'], goal: 10, hint: 'tap', autoEvery: 1.25, music: 'game',
+  id: 'rob', title: "Rob's Rock Workout", coach: 'rob', color: ['#ffdb7a', '#f5a623'], goal: 10, hint: 'tap', autoEvery: 1.25, music: 'game',
   noCoach: true,          // Rob is in the scene himself, so no small coach in the corner
   ownLines: true,         // Rob only speaks the lines below (no shared cheers)
-  lines: { intro: "Hi Vince! I'm Coach Rob, the boss. Do what I do!", how: 'Tap the button to copy me!', done: 'Ha ha! You got me!', you: 'Now you copy the boss! Ready?', super: 'Bigger! Bigger!', cheers: ['Copy the boss!', 'Ha ha! So good!'] },
+  lines: { intro: "Hi Vince! It's Coach Rob. Let's rock! Do what I do!", how: 'Tap the button to copy me!', done: 'Ha ha! You got me!', you: 'Now you copy me! Ready to rock?', super: 'Bigger! Bigger!', cheers: ['You rock!', 'Ha ha! So good!'] },
   /** A drawn boss whistle (white and gold, so it reads on the orange button and on the gold badge). */
   icon(s) {
     const z = s || '100%';
@@ -3492,10 +3493,10 @@ const heroId = () => App.seen.coach ? 'vinceCoach' : HERO;
 const pendingLvl = () => LEVELS.findIndex((l, i) => App.lvlDone(i) && !App.seen['l' + i]);
 const L = {
   // Coach Rob, the big boss of the gym
-  title: "Hi friends! I'm Coach Rob, the big boss. Welcome to my gym!",
+  title: "Hi friends! I'm Coach Rob. Welcome to my gym!",
   hub1: 'Help Vince win nine badges. Tap the green button!',
   hubNext: ['Who is next, Vince?', 'Another badge! Go, go, go!'],
-  hubBoss: 'My turn now! Come and play with the boss!',
+  hubBoss: 'My turn now! Come and rock out with me!',
   hubCoach: 'Welcome back, Coach Vince! Pick a game!',
   locked: 'Not yet, my friend! Win this medal first!',
   lvl: ['Three badges! Boom! Your bronze medal!', 'Three more! Silver for you, superstar!', 'Nine badges! Gold! I am so proud of you!'],
